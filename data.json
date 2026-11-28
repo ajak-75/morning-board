@@ -147,6 +147,7 @@
         "price": "19,900원",
         "rating": "5.0",
         "complaint": "오작동 · 고무패킹 미판매",
+        "url": "https://www.coupang.com/vp/products/9244233517",
         "match": null
       },
       {
@@ -155,12 +156,14 @@
         "price": "39,800원",
         "rating": "4.5",
         "complaint": "350g 소용량 · 부품 미판매",
+        "url": "https://www.coupang.com/vp/products/7337472482",
         "match": {
           "name": "국산 2.5L 스텐채반",
           "supplier": "도매꾹 62105376",
           "cost": "32,960원",
           "shipping": "+3,000원",
-          "note": "위탁 직배송 미확인"
+          "note": "위탁 직배송 미확인",
+          "url": "https://www.domeggook.com/62105376"
         }
       },
       {
@@ -169,6 +172,7 @@
         "price": "19,900원",
         "rating": "4.5",
         "complaint": null,
+        "url": "https://www.coupang.com/vp/products/8096854841",
         "match": null
       },
       {
@@ -177,6 +181,7 @@
         "price": "16,900원",
         "rating": "4.5",
         "complaint": null,
+        "url": "https://www.coupang.com/vp/products/7708772623",
         "match": null
       },
       {
@@ -185,6 +190,7 @@
         "price": "19,700원",
         "rating": "4.5",
         "complaint": null,
+        "url": "https://www.coupang.com/vp/products/7992071845",
         "match": null
       },
       {
@@ -193,6 +199,7 @@
         "price": "15,800원",
         "rating": "4.5",
         "complaint": null,
+        "url": "https://www.coupang.com/vp/products/8744188255",
         "match": null
       }
     ]

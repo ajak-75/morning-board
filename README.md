@@ -45,8 +45,11 @@ python3 -m http.server 8791     # 그 다음 브라우저에서 http://127.0.0.1
   "sourcing": { "meta": "11/28 07:30 · 1~6위",
                 "items": [ { "rank": 1, "name": "...", "price": "19,900원", "rating": "5.0",
                              "complaint": "오작동 · 고무패킹 미판매",
+                             "url": "https://www.coupang.com/vp/products/9244233517",
+                             "link_text": "쿠팡 보기 ↗",                                  // 생략하면 "쿠팡 보기 ↗"
                              "match": { "name": "...", "supplier": "도매꾹 62105376",
-                                        "cost": "32,960원", "shipping": "+3,000원", "note": "위탁 직배송 미확인" } } ] },
+                                        "cost": "32,960원", "shipping": "+3,000원", "note": "위탁 직배송 미확인",
+                                        "url": "https://www.domeggook.com/62105376" } } ] },   // match.url 없으면 버튼 미표시
   "tasks":    { "priorities": [ { "rank": "1순위", "code": "HQJOB-2", "title": "...", "status": "검수 대기", "tone": "wait" } ],
                 "calendar": "향후 7일 Google 캘린더 추가 일정 없음",
                 "waiting":  [ { "label": "둘째 국가장학금 1차", "meta": "~1/7" } ] },
@@ -73,6 +76,10 @@ python3 -m http.server 8791     # 그 다음 브라우저에서 http://127.0.0.1
 
 - `match`가 `null`이면 카드에 "도매 매칭 미확인"이 표시되고, 값이 있으면 골드 톤 강조 카드가 됩니다.
 - `complaint`가 `null`이면 불만 줄을 그리지 않습니다.
+- **`sourcing.items[].url`과 `match.url`은 매일 아침 갱신할 때 반드시 함께 채웁니다.** 있으면 카드
+  가격 줄 오른쪽에 `쿠팡 보기 ↗`, 매칭 후보 띠에 `도매꾹 보기 ↗` 버튼이 생기고(새 창·`rel="noopener noreferrer"`),
+  없으면 버튼을 그리지 않습니다. 버튼 글자는 `link_text`로 바꿀 수 있고, 생략하면 각각 "쿠팡 보기 ↗"·"도매꾹 보기 ↗"입니다.
+  링크는 실제 상품 페이지로 열린 것을 넣습니다(상품번호가 화면 제목과 맞는지 확인).
 - 섹션 개수·순서는 고정이고, 항목 수는 늘고 줄어도 그리드가 알아서 맞춥니다.
 
 ## 디자인 기준
