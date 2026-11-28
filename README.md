@@ -13,6 +13,9 @@ GitHub Pages를 켜면 `https://ajak-75.github.io/morning-board/`에서 열립�
 | `index.html` | 화면 전체(HTML + CSS + JS 인라인). 외부 CDN·폰트·API 의존 0 |
 | `data.json` | 화면에 들어가는 내용 전부. **매일 아침 이 파일만 갱신하면 화면이 바뀝니다** |
 | `build_seed.py` | `data.json`을 `index.html` 안의 시드 블록에 복사 |
+| `manifest.webmanifest` | 홈 화면에 추가할 때 쓰는 앱 정보(이름·시작 주소·아이콘·테마색) |
+| `icon-192.png` · `icon-512.png` | 홈 화면 아이콘(호작도 까치호랑이 · 1254px 원본에서 리사이즈) |
+| `apple-touch-icon.png` | iOS홈 화면 아이콘 180×180 |
 | `capture.py` | 로컬 전용 · 로컬 서버를 잠깐 띄워 375px·1280px 캡처 후 서버 종료 (`.gitignore`) |
 | `clip_shot.py` | 로컬 전용 · 특정 영역만 확대 캡처(검수용) (`.gitignore`) |
 | `verify.py` | 로컬 전용 · data.json 갱신 반영·오프라인 시드·가로 넘침 검사 (`.gitignore`) |
