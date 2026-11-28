@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AjakHQ · 찐 대표님 아침 상황판</title>
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FAF7F2">
+<meta name="robots" content="noindex, nofollow">
+<style>
+  /* ---------- 기본 ---------- */
+  :root{
+    --paper:#FAF7F2;
+    --card:#FFFFFF;
+    --ink:#1C1917;
+    --ink-2:#44403C;
+    --muted:#6B7280;
+    --faint:#8B857D;
+    --line:#E7E2D8;
+    --line-soft:#F1EDE4;
+    --red:#C83E31;
+    --red-soft:#FBEEEB;
+    --green:#15803D;
+    --green-soft:#EEF7F0;
+    --amber:#B45309;
+    --amber-soft:#FDF4E7;
+    --gold:#B8873F;
+    --sans:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", "Segoe UI", Roboto, sans-serif;
+    --serif:"Nanum Myeongjo", "AppleMyungjo", "Noto Serif KR", "Noto Serif CJK KR", "Batang", Georgia, "Times New Roman", serif;
+    --radius:14px;
+    --shadow:0 1px 2px rgba(28,25,23,.04), 0 10px 26px -20px rgba(28,25,23,.30);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{
+    margin:0;
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:15px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    background-color:var(--paper);
+    /* 한지 결: 아주 옅은 섬유 점 + 좌상단 낙관 기운 + 우상단 한지 빛 */
+    background-image:
+      radial-gradient(circle at 6% -2%, rgba(200,62,49,.055), transparent 32%),
+      radial-gradient(circle at 98% 2%, rgba(184,135,63,.075), transparent 38%),
+      radial-gradient(rgba(28,25,23,.030) .55px, transparent .7px);
+    background-size:auto, auto, 3px 3px;
+    background-attachment:scroll;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px 44px}
+  :focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:4px}
+  h1,h2,h3,p,ul{margin:0}
+  ul{padding:0;list-style:none}
+  .num{font-variant-numeric:tabular-nums}
+
+  /* ---------- 머리말 ---------- */
+  .masthead{padding:26px 0 0}
+  .mast-row{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:12px;align-items:start}
+  .seal{
+    width:44px;height:44px;border-radius:5px;background:var(--red);color:#fff;
+    display:grid;place-items:center;flex:none;
+    font-family:var(--serif);font-size:12.5px;font-weight:700;letter-spacing:.04em;
+    box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.30), inset 0 0 0 4px rgba(255,255,255,.10), 0 4px 10px -6px rgba(200,62,49,.65);
+    text-shadow:0 1px 0 rgba(0,0,0,.12);
+  }
+  .mast-id{min-width:0}
+  .eyebrow{
+    font-size:10px;font-weight:700;letter-spacing:.17em;color:var(--faint);
+    margin:2px 0 4px;text-transform:uppercase;
+  }
+  h1{
+    font-family:var(--serif);font-size:22px;line-height:1.26;font-weight:600;
+    letter-spacing:-.025em;color:var(--ink);
+  }
+  h1 .accent{color:var(--red)}
+  .lede{font-size:12px;color:var(--muted);margin-top:6px;letter-spacing:-.01em;line-height:1.45;word-break:keep-all}
+  .lede .l1,.lede .l2{display:block}
+  .nowrap{white-space:nowrap}
+  .mast-date{
+    grid-column:2;display:flex;align-items:center;gap:8px;margin-top:9px;
+    font-size:11.5px;color:var(--faint);letter-spacing:-.01em;
+  }
+  .mast-date .d{font-family:var(--serif);font-size:12.5px;color:var(--ink-2);letter-spacing:0}
+  .mast-date .c{
+    padding:2px 7px;border:1px solid var(--line);border-radius:999px;
+    background:rgba(255,255,255,.7);font-size:10.5px;color:var(--muted);letter-spacing:-.01em;
+  }
+
+  /* 요약 뱃지 */
+  .summary{display:flex;flex-wrap:wrap;gap:6px;margin-top:15px}
+  .pill{
+    display:inline-flex;align-items:baseline;gap:5px;
+    padding:5px 10px 6px;border-radius:999px;border:1px solid var(--line);
+    background:rgba(255,255,255,.82);
+    font-size:11px;color:var(--muted);letter-spacing:-.01em;white-space:nowrap;
+  }
+  .pill b{font-size:12px;font-weight:700;color:var(--ink);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+  .pill.alert{background:var(--red-soft);border-color:#F2D9D4;color:#9E2F24}
+  .pill.alert b{color:var(--red)}
+  .pill.ok{background:var(--green-soft);border-color:#DCEBE0;color:#3F6B4D}
+  .pill.ok b{color:var(--green)}
+
+  .rule{height:5px;border-top:1px solid rgba(28,25,23,.55);border-bottom:1px solid var(--line);margin-top:18px}
+
+  /* ---------- 판 ---------- */
+  .board{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;margin-top:24px}
+  .sec{min-width:0}
+  .sec-head{display:flex;align-items:center;gap:9px;margin:0 0 11px;min-width:0}
+  .sec-no{flex:none}
+  .ico{
+    width:27px;height:27px;flex:none;border-radius:8px;border:1px solid var(--line);
+    background:#F5F0E5;display:grid;place-items:center;color:var(--ink-2);
+  }
+  .ico svg{width:15px;height:15px}
+  .sec-no{
+    font-family:var(--serif);font-size:10.5px;color:var(--red);letter-spacing:.06em;
+    font-variant-numeric:tabular-nums;
+  }
+  .sec-head h2{
+    font-family:var(--serif);font-size:17px;line-height:1.3;font-weight:600;
+    letter-spacing:-.02em;color:var(--ink);min-width:0;
+  }
+  .sec-meta{
+    margin-left:auto;font-size:10.5px;color:var(--faint);letter-spacing:-.01em;
+    white-space:nowrap;padding-left:8px;overflow:hidden;text-overflow:ellipsis;max-width:52%;
+  }
+  .stack{display:grid;gap:9px}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:15px 16px;min-width:0;
+  }
+
+  /* ---------- 01 날씨 ---------- */
+  .weather{padding:16px}
+  .wx-top{display:flex;align-items:center;gap:12px}
+  .wx-icon{
+    width:48px;height:48px;flex:none;border-radius:12px;
+    background:linear-gradient(160deg,#FBF6EC,#F4EEE2);border:1px solid var(--line);
+    display:grid;place-items:center;color:#8A7A63;
+  }
+  .wx-icon svg{width:26px;height:26px}
+  .wx-temp{display:flex;align-items:flex-start;font-family:var(--serif);line-height:1}
+  .wx-temp .n{font-size:44px;font-weight:600;letter-spacing:-.045em;color:var(--ink);font-variant-numeric:tabular-nums}
+  .wx-temp .deg{font-size:17px;font-weight:600;color:var(--ink-2);margin:3px 0 0 2px;letter-spacing:-.02em}
+  .wx-cond{margin-left:auto;text-align:right;line-height:1.35}
+  .wx-cond strong{display:block;font-size:13px;font-weight:700;letter-spacing:-.01em}
+  .wx-cond span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
+  .wx-stats{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:13px;
+    border-top:1px solid var(--line-soft);padding-top:11px;
+  }
+  .wx-stats div{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .wx-stats span{font-size:10.5px;color:var(--faint);letter-spacing:-.01em}
+  .wx-stats b{font-size:13px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wx-stats b small{font-size:11px;font-weight:600;color:var(--ink-2);margin-left:1px}
+  .wx-air{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .air{
+    display:inline-flex;align-items:center;gap:5px;padding:3px 8px 4px;border-radius:7px;
+    font-size:10.5px;letter-spacing:-.01em;font-weight:600;white-space:nowrap;
+  }
+  .air i{font-style:normal;font-weight:500;opacity:.9}
+  .air b{font-weight:700;font-variant-numeric:tabular-nums;margin-left:1px}
+  .air::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;flex:none;opacity:.85}
+  .air.warn{background:var(--amber-soft);color:var(--amber)}
+  .air.ok{background:var(--green-soft);color:var(--green)}
+
+  /* ---------- 01 알림 ---------- */
+  .notice{position:relative;padding-left:18px;overflow:hidden}
+  .notice::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--red);border-radius:3px 0 0 3px}
+  .notice.warn::before{background:var(--amber)}
+  .notice-top{display:flex;align-items:center;gap:7px;margin-bottom:5px}
+  .tag{
+    font-size:9.5px;font-weight:700;letter-spacing:.02em;padding:2px 6px 3px;border-radius:5px;
+    background:var(--red-soft);color:var(--red);white-space:nowrap;
+  }
+  .tag.warn{background:var(--amber-soft);color:var(--amber)}
+  .notice-top .asrc{font-size:10.5px;color:var(--faint);letter-spacing:-.01em;white-space:nowrap;flex:none}
+  .notice h3{font-size:14.5px;font-weight:700;line-height:1.38;letter-spacing:-.025em;word-break:keep-all}
+  .notice .meta{font-size:12.5px;color:var(--muted);margin-top:5px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+
+  /* ---------- 02 AI 직원 ---------- */
+  .agent-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+  .agent{padding:13px 14px 14px}
+  .ag-head{display:flex;align-items:center;gap:7px}
+  .ag-head h3{font-size:14.5px;font-weight:700;letter-spacing:-.02em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .badge{
+    margin-left:auto;flex:none;font-size:9.5px;font-weight:700;padding:2px 6px 3px;border-radius:5px;
+    letter-spacing:.01em;
+  }
+  .badge.ok{background:var(--green-soft);color:var(--green)}
+  .ag-meta{display:flex;align-items:center;gap:6px;margin-top:4px}
+  .ag-meta .time{font-size:11px;font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums;letter-spacing:0}
+  .chip{
+    font-size:9.5px;color:var(--muted);padding:1px 6px;border:1px solid var(--line);
+    border-radius:4px;background:#FCFAF6;letter-spacing:0;white-space:nowrap;
+  }
+  .ag-list{margin-top:9px;display:grid;gap:5px}
+  .ag-list li{
+    position:relative;padding-left:9px;font-size:13px;line-height:1.45;color:var(--ink-2);
+    letter-spacing:-.012em;word-break:keep-all;overflow-wrap:anywhere;
+  }
+  .ag-list li::before{content:"";position:absolute;left:0;top:.62em;width:3px;height:3px;border-radius:50%;background:#C9C1B2}
+  .priority{display:flex;align-items:center;gap:3px;margin-top:9px;flex-wrap:wrap}
+  .priority .lbl{font-size:9.5px;color:var(--faint);letter-spacing:.02em;margin-right:1px}
+  .pq{
+    font-size:9.5px;font-weight:700;padding:2px 5px 3px;border-radius:5px;
+    background:#F4F1E9;color:var(--ink-2);letter-spacing:0;font-variant-numeric:tabular-nums;
+    border:1px solid #EAE4D7;
+  }
+  .pq.first{background:var(--red-soft);color:var(--red);border-color:#F0D6D1}
+  .arrow{font-size:9px;color:#BDB5A5}
+  .agent-notes{margin-top:10px;padding:0 2px;display:grid;gap:3px}
+  .agent-notes p{
+    font-size:10.5px;color:var(--faint);letter-spacing:-.01em;line-height:1.45;
+    position:relative;padding-left:8px;word-break:keep-all;
+  }
+  .agent-notes p::before{content:"";position:absolute;left:0;top:.66em;width:3px;height:1px;background:#CFC7B7}
+  .agent-notes b{font-weight:600;color:var(--muted)}
+
+  /* ---------- 03 소싱 ---------- */
+  .src-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+  .src{padding:13px 14px 14px;display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:10px;align-content:start}
+  .src-rank{
+    grid-row:1 / span 3;width:24px;height:24px;border-radius:50%;
+    border:1px solid #DED6C6;background:#FCFAF5;color:var(--ink-2);
+    display:grid;place-items:center;font-family:var(--serif);font-size:11.5px;font-weight:700;
+    font-variant-numeric:tabular-nums;margin-top:1px;align-self:start;
+  }
+  .src-name{font-size:14.5px;font-weight:700;line-height:1.35;letter-spacing:-.025em;word-break:keep-all;overflow-wrap:anywhere}
+  .src-line{display:flex;align-items:baseline;gap:8px;margin-top:3px;flex-wrap:wrap}
+  .src-price{font-size:13px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .src-star{font-size:11px;color:var(--gold);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .src-complaint{font-size:12.5px;color:var(--muted);letter-spacing:-.015em;margin-top:4px;word-break:keep-all;line-height:1.45}
+  .src-complaint b{font-weight:600;color:#8A5B45}
+  .src-match{grid-column:2;font-size:11px;color:var(--faint);letter-spacing:-.015em;margin-top:5px;display:flex;align-items:center;gap:5px}
+  .src-match::before{content:"";width:4px;height:4px;border-radius:50%;background:#D5CDBD;flex:none}
+  .src.hit{background:linear-gradient(168deg,#FFFDF7 0%,#FFF8EA 100%);border-color:#EBDBBE}
+  .src.hit .src-rank{background:var(--red);border-color:var(--red);color:#fff}
+  .src.hit .src-match{color:var(--amber);font-weight:600}
+  .src.hit .src-match::before{background:var(--amber)}
+
+  /* 매칭 후보 상세 — 6종 카드 사이에 전체 폭으로 끼어 들어 높이를 맞춘다 */
+  .match-strip{
+    grid-column:1 / -1;padding:12px 15px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;
+    background:linear-gradient(168deg,#FFFDF7 0%,#FFF8EA 100%);border-color:#EBDBBE;
+  }
+  .ms-label{
+    font-size:9.5px;font-weight:700;letter-spacing:.08em;color:#fff;background:var(--amber);
+    padding:3px 7px 4px;border-radius:5px;white-space:nowrap;
+  }
+  .ms-name{font-size:14px;font-weight:700;letter-spacing:-.025em;line-height:1.35;word-break:keep-all}
+  .ms-cost{
+    display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--ink-2);
+    font-variant-numeric:tabular-nums;letter-spacing:-.01em;
+  }
+  .ms-code{font-size:9.5px;font-weight:600;padding:1px 5px;border-radius:4px;background:#F3EDE0;color:#7A6A4C;letter-spacing:0}
+  .ms-note{font-size:10.5px;color:var(--amber);letter-spacing:-.01em;flex-basis:100%}
+
+  /* ---------- 04 할 일·일정 ---------- */
+  .task-cols{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+  .todo{padding:4px 15px}
+  .todo-row{padding:11px 0;border-top:1px solid var(--line-soft)}
+  .todo-row:first-child{border-top:0}
+  .todo-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .rk{font-size:9.5px;font-weight:700;padding:2px 6px 3px;border-radius:5px;letter-spacing:0;white-space:nowrap}
+  .rk.r1{background:var(--red);color:#fff}
+  .rk.r2{background:var(--amber-soft);color:var(--amber)}
+  .rk.r3{background:#F2F0EA;color:#6D675E}
+  .todo-code{font-size:10px;font-weight:600;color:var(--faint);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+  .status{
+    margin-left:auto;font-size:9.5px;font-weight:700;padding:2px 6px 3px;border-radius:5px;white-space:nowrap;
+  }
+  .status.wait{background:var(--amber-soft);color:var(--amber)}
+  .status.assigned{background:#F2F0EA;color:#6D675E}
+  .todo-title{font-size:14px;font-weight:700;letter-spacing:-.02em;margin-top:4px;line-height:1.4;word-break:keep-all}
+  .sched{padding:14px 15px}
+  .sched-row{display:flex;align-items:flex-start;gap:8px}
+  .sched-row svg{width:15px;height:15px;flex:none;color:var(--green);margin-top:1px}
+  .sched-row p{font-size:12px;line-height:1.45;letter-spacing:-.015em;color:var(--ink-2);word-break:keep-all}
+  .sched-row b{font-weight:700;color:var(--ink)}
+  .sched-sep{height:1px;background:var(--line-soft);margin:12px 0 10px}
+  .sched-label{font-size:9.5px;font-weight:700;letter-spacing:.1em;color:var(--faint);margin-bottom:6px}
+  .wait-list{display:grid;gap:6px}
+  .wait-list li{display:flex;align-items:baseline;gap:6px;font-size:13px;letter-spacing:-.015em;color:var(--ink-2)}
+  .wait-list .wl{position:relative;padding-left:9px;font-weight:600;word-break:keep-all}
+  .wait-list .wl::before{content:"";position:absolute;left:0;top:.6em;width:4px;height:4px;border-radius:50%;background:#C9C1B2}
+  .wait-list .wm{margin-left:auto;font-size:10.5px;color:var(--faint);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+  /* ---------- 05 창업 공고 · 06 박람회 ---------- */
+  .grant-wrap{display:grid;gap:10px}
+  .g-group{display:flex;align-items:center;gap:8px;margin:2px 0 0}
+  .g-group .gl{font-size:9.5px;font-weight:700;letter-spacing:.1em;color:var(--faint);white-space:nowrap}
+  .g-group .gd{flex:1;height:1px;background:var(--line-soft)}
+  .g-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+  .grant{padding:13px 14px 12px;min-width:0;display:flex;flex-direction:column}
+  .grant .g-foot{margin-top:auto}
+  .grant.hot{border-color:#F0D6D1;background:linear-gradient(178deg,#FFFDFC 0%,#FDF5F3 100%)}
+  .g-top{display:flex;align-items:center;gap:6px;min-width:0}
+  .g-tag{flex:none;font-size:9.5px;font-weight:700;padding:2px 6px 3px;border-radius:5px;background:var(--red-soft);color:var(--red);white-space:nowrap;letter-spacing:.01em}
+  .g-tag.warn{background:var(--amber-soft);color:var(--amber)}
+  .g-tag.plan{background:#F2F0EA;color:#6D675E}
+  .g-org{margin-left:auto;min-width:0;font-size:10px;color:var(--faint);letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .grant h3{font-size:14px;font-weight:700;line-height:1.38;letter-spacing:-.025em;margin-top:6px;word-break:keep-all;overflow-wrap:anywhere}
+  .g-meta{margin-top:6px;display:grid;gap:3px}
+  .g-meta li{position:relative;padding-left:9px;font-size:12px;line-height:1.45;color:var(--ink-2);letter-spacing:-.015em;word-break:keep-all;overflow-wrap:anywhere}
+  .g-meta li::before{content:"";position:absolute;left:0;top:.62em;width:3px;height:3px;border-radius:50%;background:#C9C1B2}
+  .g-foot{display:flex;align-items:center;gap:8px;margin-top:9px;padding-top:8px;border-top:1px solid var(--line-soft)}
+  .g-foot .fu{min-width:0;font-size:10.5px;color:var(--faint);letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .g-link{flex:none;margin-left:auto;font-size:10.5px;font-weight:700;color:var(--red);text-decoration:none;background:var(--red-soft);border:1px solid #F0D6D1;border-radius:999px;padding:3px 9px 4px;letter-spacing:-.01em;white-space:nowrap}
+  .g-link:active{background:#F6DFD9}
+  .f-note{margin-top:1px;padding:11px 13px;font-size:10.5px;line-height:1.5;color:var(--faint);letter-spacing:-.01em;word-break:keep-all}
+
+  /* 맞춤 확인처 */
+  .portals{margin-top:10px;padding:13px 14px 14px}
+  .p-title{font-size:9.5px;font-weight:700;letter-spacing:.1em;color:var(--faint)}
+  .p-list{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+  .p-chip{display:inline-flex;align-items:baseline;gap:4px;max-width:100%;padding:4px 8px 5px;border:1px solid var(--line);border-radius:999px;background:#FCFAF6;text-decoration:none;letter-spacing:-.01em}
+  .p-chip b{font-size:11px;font-weight:700;color:var(--ink-2);white-space:nowrap}
+  .p-chip small{font-size:9.5px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* ---------- 꼬리말 ---------- */
+  .foot{
+    margin-top:28px;padding-top:14px;border-top:1px solid var(--line);
+    display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;
+    font-size:10.5px;color:var(--faint);letter-spacing:-.01em;
+  }
+  .foot .brand{font-family:var(--serif);font-size:11.5px;color:var(--ink-2);letter-spacing:.02em}
+  .foot .sep{color:#D8D1C3}
+  .foot .draft{margin-left:auto;color:#9A9388}
+  @media (max-width:759px){
+    .foot{gap:4px 12px;font-size:10px}
+    .foot .sep{display:none}
+    .foot .draft{margin-left:0;flex-basis:100%;margin-top:2px}
+  }
+
+  /* ---------- 데스크톱 ---------- */
+  @media (min-width:760px){
+    .wrap{padding:0 32px 56px}
+    .masthead{padding-top:34px}
+    .mast-row{grid-template-columns:48px minmax(0,1fr) auto;column-gap:14px}
+    .seal{width:48px;height:48px;font-size:13.5px}
+    h1{font-size:27px}
+    .lede{font-size:12.5px}
+    .lede .l1,.lede .l2{display:inline}
+    .lede .l2::before{content:" · "}
+    .mast-date{grid-column:3;flex-direction:column;align-items:flex-end;gap:5px;margin-top:2px;text-align:right}
+    .mast-date .d{font-size:13.5px}
+    .summary{margin-top:17px}
+    .board{margin-top:26px}
+    .sec-head h2{font-size:18.5px}
+  }
+  /* 판이 한 열인 구간(760~899px)은 카드가 넓어 직원 카드 2열이 시원하다 */
+  @media (min-width:760px) and (max-width:899px){
+    .agent-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (min-width:900px){
+    .board{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px 28px}
+    .span2{grid-column:1 / -1}
+    .src-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .task-cols{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+    .sec{margin-bottom:2px}
+    /* 데스크톱은 글자를 한 단계 키워 카드 안 여백과 균형을 맞춘다 */
+    .ag-list li{font-size:13.5px}
+    .notice h3{font-size:15.5px}
+    .notice .meta{font-size:13px}
+    .src-name{font-size:15px}
+    .src-price{font-size:13.5px}
+    .src-complaint{font-size:13px}
+    .todo-title{font-size:14.5px}
+    .wait-list li{font-size:13.5px}
+    .src-match{font-size:11.5px}
+    .agent-notes p{font-size:11px}
+    .ms-note{margin-left:auto;flex-basis:auto}
+    .ms-name{font-size:15px}
+    .ms-cost{font-size:12.5px}
+    .g-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .g-grid-now{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .grant h3{font-size:14.5px}
+    .g-meta li{font-size:12.5px}
+    .g-foot .fu{font-size:11px}
+    .f-note{font-size:11px}
+  }
+  @media (min-width:1100px){
+    h1{font-size:30px}
+    .weather{padding:18px}
+    .wx-temp .n{font-size:52px}
+    .agent-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="mast-row">
+      <div class="seal" aria-hidden="true">아작</div>
+      <div class="mast-id">
+        <p class="eyebrow">AjakHQ · Morning Board</p>        <h1>찐 대표님 <span class="accent">아침 상황판</span></h1>
+        <p class="lede" id="lede"></p>
+      </div>
+      <div class="mast-date">
+        <span class="d" id="dateLabel"></span>
+        <span class="c" id="cutoffLabel"></span>
+      </div>
+    </div>
+    <div class="summary" id="summary" aria-label="한눈 요약"></div>
+    <div class="rule" aria-hidden="true"></div>
+  </header>
+
+  <main class="board" id="board">
+    <section class="sec" aria-labelledby="h-weather">
+      <div class="sec-head">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 15.5a4 4 0 0 1 .6-7.96 5.2 5.2 0 0 1 9.9 1.36A3.6 3.6 0 0 1 17.4 16H7z"/>
+            <path d="M8.5 19.2l-.7 1.5M12.2 19.2l-.7 1.5M15.9 19.2l-.7 1.5"/>
+          </svg>
+        </span>
+        <span class="sec-no">01</span>
+        <h2 id="h-weather">천안 날씨 &amp; 급한 알림</h2>
+        <span class="sec-meta" id="wxPlace"></span>
+      </div>
+      <div class="stack">
+        <article class="card weather" id="weather"></article>
+        <div id="alerts" class="stack"></div>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="h-agents">
+      <div class="sec-head">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="8" width="16" height="11" rx="2.6"/>
+            <path d="M12 4.2v3.8M9 13h.01M15 13h.01M9.6 16.2h4.8"/>
+          </svg>
+        </span>
+        <span class="sec-no">02</span>
+        <h2 id="h-agents">AI 직원 도착판</h2>
+        <span class="sec-meta" id="agentMeta"></span>
+      </div>
+      <div class="agent-grid" id="agents"></div>
+      <div class="agent-notes" id="agentNotes"></div>
+    </section>
+
+    <section class="sec span2" aria-labelledby="h-src">
+      <div class="sec-head">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 4.5h8v5.2a4 4 0 0 1-8 0V4.5z"/>
+            <path d="M8 6H5.4v1.6A3.4 3.4 0 0 0 8.6 11M16 6h2.6v1.6A3.4 3.4 0 0 1 15.4 11M12 13.7v3.6M8.8 20h6.4"/>
+          </svg>
+        </span>
+        <span class="sec-no">03</span>
+        <h2 id="h-src">오늘 쿠팡 소싱 6종</h2>
+        <span class="sec-meta" id="srcMeta"></span>
+      </div>
+      <div class="src-grid" id="sourcing"></div>
+    </section>
+
+    <section class="sec span2" aria-labelledby="h-tasks">
+      <div class="sec-head">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 5.5h9.5M9 12h9.5M9 18.5h9.5"/>
+            <path d="M4.4 5.6l1.1 1.1 2-2.2M4.4 12.1l1.1 1.1 2-2.2M4.4 18.6l1.1 1.1 2-2.2"/>
+          </svg>
+        </span>
+        <span class="sec-no">04</span>
+        <h2 id="h-tasks">오늘 할 일 · 일정</h2>
+        <span class="sec-meta">Notion · 캘린더</span>
+      </div>
+      <div class="task-cols">
+        <div class="card todo" id="todo"></div>
+        <div class="card sched" id="sched"></div>
+      </div>
+    </section>
+
+    <section class="sec span2" aria-labelledby="h-grants">
+      <div class="sec-head">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6.6 3.8h10.8v16.4l-5.4-2.9-5.4 2.9V3.8z"/>
+            <path d="M9.5 8.3h5M9.5 11.7h5"/>
+          </svg>
+        </span>
+        <span class="sec-no">05</span>
+        <h2 id="h-grants">창업 지원 공고</h2>
+        <span class="sec-meta" id="grantMeta"></span>
+      </div>
+      <div class="grant-wrap" id="grants"></div>
+      <div class="card portals" id="portals"></div>
+    </section>
+
+    <section class="sec span2" aria-labelledby="h-fairs">
+      <div class="sec-head">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4.5 20V9.6L12 4.4l7.5 5.2V20"/>
+            <path d="M9.4 20v-5.6h5.2V20M4.5 20h15"/>
+          </svg>
+        </span>
+        <span class="sec-no">06</span>
+        <h2 id="h-fairs">서울 맞춤 박람회</h2>
+        <span class="sec-meta" id="fairMeta"></span>
+      </div>
+      <div class="grant-wrap" id="fairs"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span class="brand">AjakHQ Morning Board</span>
+    <span class="sep">/</span>
+    <span>데이터 <b style="font-weight:600;color:var(--muted)">data.json</b></span>
+    <span class="sep">/</span>
+    <span id="nextUpdate"></span>
+    <span class="draft">로컬 시안 · 배포 전 검수용</span>
+  </footer>
+</div>
+
+<script id="seed" type="application/json">{"meta":{"board":"AjakHQ","owner":"찐 대표님","date":"2026-11-28","date_label":"2026.11.28 (토)","cutoff":"08:00 기준","updated_at":"2026-11-28T18:25:00+09:00","next_update":"2026.11.29 (일) 08:00"},"summary":[{"label":"급한 알림","value":"2건","tone":"alert"},{"label":"AI 직원","value":"4 도착","tone":"ok"},{"label":"소싱 후보","value":"6종","tone":"neutral"},{"label":"창업공고","value":"3건 접수중","tone":"alert"},{"label":"서울 박람회","value":"6건","tone":"neutral"},{"label":"최우선","value":"HQJOB-2","tone":"neutral"}],"weather":{"place":"천안시 서북구","temp":"6","feels":"4","cond":"흐림","high":"9","low":"1","rain":"오후 이슬비 10%","air":[{"label":"미세먼지","grade":"보통","value":"36","tone":"warn"},{"label":"초미세먼지","grade":"좋음","value":"13","tone":"ok"}]},"alerts":[{"tag":"어제 시행","tag_tone":"alert","source":"식약처","title":"‘AI 가짜 전문가’ 화장품·식품 추천 광고 금지","meta":["11/27 시행","1차 위반 시 광고정지 2개월"]},{"tag":"D-10","tag_tone":"warn","source":"판로지원","title":"해외 플랫폼 판로지원 2차 모집","meta":["12/8 18:00 마감","국비 최대 450만 원"]}],"agents":[{"name":"Perplexity","status":"도착","time":"06:53","source":"Gmail","items":["소상공인 무료 법률·노무 상담 (예산 소진 시까지)","공정위, 주문제작 청약철회 고지 금지 예시","구글 AI 검색 제어"]},{"name":"Grok","status":"도착","time":"07:10","source":"Notion","items":["부키 마우스 굿즈 실사용 후기","Grok Bots 운영 팁","주방·생활 불만 후기 72시간 내 없음"]},{"name":"Cue","status":"도착","time":"07:46","source":"Notion","items":["Gmail+Notion 교차 검증 정상 반영"],"priority":["HQJOB-2","HQJOB-4","HQJOB-3"]},{"name":"Manus","status":"도착","time":"09:02","source":"Gmail/Notion","items":["11/27 후보 검증 0/2 보류 — 스퀴지 도매꾹 64450838 추천 아님","K-뷰티 수출 +34.6%"]}],"agent_notes":["ChatGPT는 대표님 직접 확인","Vooy·부이는 앱 안 ‘모모툰’ 07:30 저장분을 각 앱에서 확인","Manus 09:02 도착분까지 반영"],"sourcing":{"meta":"11/28 07:30 · 1~6위","items":[{"rank":1,"name":"다기능 전동 다지기 2L","price":"19,900원","rating":"5.0","complaint":"오작동 · 고무패킹 미판매","match":null},{"rank":2,"name":"플루딕 짤순이","price":"39,800원","rating":"4.5","complaint":"350g 소용량 · 부품 미판매","match":{"name":"국산 2.5L 스텐채반","supplier":"도매꾹 62105376","cost":"32,960원","shipping":"+3,000원","note":"위탁 직배송 미확인"}},{"rank":3,"name":"엔젤쿡 양면 스텐도마","price":"19,900원","rating":"4.5","complaint":null,"match":null},{"rank":4,"name":"STAR UP 철제 트롤리 3단","price":"16,900원","rating":"4.5","complaint":null,"match":null},{"rank":5,"name":"OMBRY 확장형 후라이팬 정리대","price":"19,700원","rating":"4.5","complaint":null,"match":null},{"rank":6,"name":"2FAC 길이조절 수저정리함","price":"15,800원","rating":"4.5","complaint":null,"match":null}]},"tasks":{"priorities":[{"rank":"1순위","code":"HQJOB-2","title":"국내 위탁판매 후보 6개 조사","status":"검수 대기","tone":"wait"},{"rank":"2순위","code":"HQJOB-4","title":"C05·C04 공급처 실사","status":"검수 대기","tone":"wait"},{"rank":"3순위","code":"HQJOB-3","title":"스마트스토어 후보 6개 발굴","status":"배정","tone":"assigned"}],"calendar":"향후 7일 Google 캘린더 추가 일정 없음","waiting":[{"label":"둘째 국가장학금 1차","meta":"~1/7"},{"label":"정부24 서류","meta":"제출 대기"},{"label":"ajakstudio.com 도메인","meta":"보류 중"}]},"grants":{"meta":"11/28 18:10 확인","groups":[{"label":"지금 접수 중","tone":"now","items":[{"tag":"D-6","tag_tone":"alert","org":"충남테크노파크","title":"2027년 상반기 천안 1인 창조기업 지원센터 입주기업","lines":["접수 11.18~12.04 18:00 · 방문접수","사무공간·임대료·관리비 전액 무료 · 최대 5년","예비창업자 지원 가능 · 입주 후 3개월 내 천안 본사 이전 필수"],"foot":"천안 서북구 직산로 136","link_text":"공고 원문","url":"https://www.bizinfo.go.kr/biz/bizb/selectBIZB200Detail.do?mvnEntrprsRcritPblancId=MVNP_000000000000829"},{"tag":"D-33","tag_tone":"warn","org":"충남창조경제혁신센터","title":"충남 스타트업 원스톱 지원센터 상담","lines":["신청 ~2026.12.31 · 이메일 접수","법무·세무·노무 등 분야별 전문가 1:1 무료","천안아산역 본원 방문 또는 온라인"],"foot":"041-536-7816","link_text":"신청 페이지","url":"https://www.ccceicontest.or.kr/contest/view.php?idx=161"},{"tag":"예산 소진 시","tag_tone":"warn","org":"소상공인연합회","title":"소상공인 법률·노무 현장 상담","lines":["11.11 공고 · 예산 소진 시까지 모집","사업장 방문 1:1 · 상가임대차 분쟁·계약서 검토"],"foot":"cabeceo@kfme.or.kr","link_text":"공고 원문","url":"https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127845"}]},{"label":"2027 상반기 준비","tone":"plan","items":[{"tag":"12월 중순","tag_tone":"plan","org":"중소벤처기업부 · K-Startup","title":"2027년 창업지원사업 통합공고","lines":["2026년분은 2025.12.19 발표 · 508개 사업 3조 4,645억 원","2027년분 미발표 · 지난 2년처럼 12월 중순~1월 초 예상","여기서 내 사업을 고른 뒤 개별 모집공고로 신청"],"foot":"k-startup.go.kr 사업공고","link_text":"공고 확인","url":"https://www.k-startup.go.kr"},{"tag":"2027 1분기","tag_tone":"plan","org":"중소벤처기업부 · 모두의 창업","title":"모두의 창업 3차(3기) · 예비창업패키지 통합","lines":["3차 공고 미발표 · 정부안상 2027년 1분기 아이디어 심사","예비창업패키지 → 2027년 모두의 창업으로 통합, 여성특화 모집은 불확실","정부안 4,411억 원 · 3·4차 각 1만 명 (12월 국회 확정 전)"],"foot":"modoo.or.kr","link_text":"플랫폼","url":"https://www.modoo.or.kr"},{"tag":"1~2월 접수","tag_tone":"plan","org":"소상공인시장진흥공단","title":"혁신 소상공인 창업지원 (구 신사업창업사관학교)","lines":["2026년 공고 1월 · 접수 1~2월 · 560명 내외 · 225.5억 원","나이 제한 없음 · 예비창업자 대상 · 교육 + 사업화 자금","2027년도 같은 시기 예상 (공고 미발표)"],"foot":"sbiz24.kr 온라인 접수","link_text":"소상공인24","url":"https://www.sbiz24.kr"},{"tag":"3월경","tag_tone":"plan","org":"충남콘텐츠진흥원","title":"충남콘텐츠코리아랩 스타트업 사업화","lines":["2026년 3.16~3.31 · 8팀 · 팀당 3,000만 원(자부담 10%)","충남 주민등록 예비창업자 · 캐릭터·웹툰·게임 등 콘텐츠","코미·K-굿즈와 가장 맞는 트랙 · 2027년 3월경 예상"],"foot":"cckl.kr 공고","link_text":"공고 보기","url":"https://www.cckl.kr"},{"tag":"2월 말~6월","tag_tone":"plan","org":"여성기업종합지원센터 세종충남","title":"여성 트랙 3종 (천안 충남타워 10층)","lines":["BI 입주 2027년 2월 말 차수 예상 (2026년 3차례 모집)","여성창업경진대회 3.23~4.16 · 예비창업팀 가능","충남여성창업경진대회 5.25~6.30 · 충남 주민등록","포상 전국 1.1억 원 · 충남 300만 원"],"foot":"041-569-0572","link_text":"WBIZ","url":"https://wbiz.or.kr/biz/foundation.do"},{"tag":"대상 아님","tag_tone":"plan","org":"충남창조경제혁신센터 · 지자체","title":"청년 전용 사업(19~39세)은 대상 제외","lines":["충남 창업·창직 지원사업은 19~39세 청년만 (2026년 1.2~2.2 접수)","지자체 청년창업 사업도 대부분 39세 이하 · 나이 요건 먼저 확인","중장년·여성 트랙과 나이 제한 없는 사업으로 좁히는 게 빠릅니다"],"foot":"041-589-7144","link_text":"충남센터 공고","url":"https://www.ccceicontest.or.kr/contest/list.php"}]}],"portals":[{"name":"K-Startup 창업넷","note":"창업 공고·온라인 접수","url":"https://www.k-startup.go.kr"},{"name":"기업마당","note":"중앙부처·지자체 공고","url":"https://www.bizinfo.go.kr"},{"name":"모두의 창업","note":"3차 모집 공고","url":"https://www.modoo.or.kr"},{"name":"WBIZ","note":"여성창업·BI 입주","url":"https://wbiz.or.kr"},{"name":"충남창조경제혁신센터","note":"충남 모집·무료 상담","url":"https://www.ccceicontest.or.kr/contest/list.php"},{"name":"충남콘텐츠코리아랩","note":"캐릭터·웹툰 사업화","url":"https://www.cckl.kr"},{"name":"충남테크노파크","note":"천안 1인 창조기업","url":"https://www.ctp.or.kr"},{"name":"소상공인24","note":"소상공인 창업지원","url":"https://www.sbiz24.kr"},{"name":"KOCCA","note":"콘텐츠 스타트업(2027 예정)","url":"https://www.kocca.kr"},{"name":"코엑스 행사일정","note":"서울 전시회 전체","url":"https://www.coex.co.kr/event/full-schedules/"}]},"fairs":{"meta":"11/28 18:10 확인","items":[{"tag":"등록 D-6","tag_tone":"alert","org":"중소벤처기업부 · 창업진흥원","title":"컴업(COMEUP) 2026","lines":["12.09~11 · 코엑스 C홀 · 무료","사전등록 12.04(금) 18:00 마감 · 이후 현장등록","55개국 463개 기업·기관 · 모두의 창업 로컬트랙 결승"],"foot":"comeup.org","link_text":"사전등록","url":"https://www.comeup.org/preregistration"},{"tag":"신청 D-4","tag_tone":"warn","org":"(주)카카오","title":"카카오 비즈니스 페어 2026","lines":["12.13~14 · 코엑스 B홀 · 무료","참가 신청 12.02(수) 마감 · 확정은 사업자번호 기준","채널·커머스·광고 세션 + 현장 입점 상담"],"foot":"bizseminar.kakao.com","link_text":"참가 신청","url":"https://bizseminar.kakao.com/promotion/event/bizfair2026"},{"tag":"D-19","tag_tone":"warn","org":"(주)한국국제전시","title":"2026 K-핸드메이드페어","lines":["12.17~20 · 코엑스 B홀 · 사전예매 8,000원","사전예매 12.15 23:59까지 · 현장 10,000원","굿즈 판매·부스 운영을 눈으로 보는 자리(부스는 심사)"],"foot":"k-handmade.com","link_text":"관람 안내","url":"https://k-handmade.com"},{"tag":"D-26","tag_tone":"warn","org":"(주)오씨메이커스","title":"서울일러스트레이션페어 V.22","lines":["12.24~27 · 코엑스 C홀 · 약 1,000부스","얼리버드 성인 13,000원 · 현장 15,000원","캐릭터·일러스트 작가가 직접 파는 현장"],"foot":"코엑스 행사 안내","link_text":"행사 안내","url":"https://www.coex.co.kr/exhibitions/%ec%84%9c%ec%9a%b8%ec%9d%bc%eb%9f%ac%ec%8a%a4%ed%8a%b8%eb%a0%88%ec%9d%b4%ec%85%98%ed%8e%98%ec%96%b4v-22/"},{"tag":"D-61","tag_tone":"plan","org":"(주)한국국제전시","title":"K-일러스트레이션페어 서울 2027","lines":["2027.01.28~31 · 코엑스 D홀","사전예매 9,000원(~01.26) · 현장 12,000원","참가(부스) 접수 2026.11.02 오픈 · 작품 심사 후 확정"],"foot":"k-illustrationfair.com","link_text":"참가·관람","url":"https://k-illustrationfair.com/seoul"},{"tag":"D-172","tag_tone":"plan","org":"코스모뷰티서울 사무국","title":"2027 코스모뷰티서울 · 헬스&뷰티위크","lines":["2027.05.19~21 · 코엑스 A홀","2027.1.1 이전 사전등록 무료 · 이후 10,000원 · 현장 20,000원","제41회 서울국제화장품·미용산업박람회 동시 개최"],"foot":"cosmobeautyseoul.com","link_text":"사전등록","url":"https://www.cosmobeautyseoul.com"}],"note":"코엑스 공식 일정에만 확인된 것 — 2026 월드 웹툰 페스티벌(12.02~06) · 소프트웨이브 2026(12.02~04) · 2027 서울리빙디자인페어(02.23~27) · 베페 베이비페어(04.01~04). 요금·사전등록은 미확인."}}</script>
+<script>
+(function () {
+  "use strict";
+
+  var esc = function (v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  };
+
+  function render(d) {
+    var m = d.meta || {};
+
+    document.getElementById("dateLabel").textContent = m.date_label || "";
+    document.getElementById("cutoffLabel").textContent = m.cutoff || "";
+    document.getElementById("nextUpdate").textContent =
+      "다음 갱신 " + (m.next_update || "-");
+
+    /* 한 줄 요약 */
+    var al = (d.alerts || []).length;
+    var arrived = (d.agents || []).filter(function (a) { return a.status === "도착"; }).length;
+    var total = (d.agents || []).length + 2; // ChatGPT·Vooy는 각 앱에서 별도 확인
+    var hits = (d.sourcing && d.sourcing.items || []).filter(function (i) { return !!i.match; }).length;
+    var openNow = 0;
+    ((d.grants && d.grants.groups) || []).forEach(function (gp) {
+      if (gp.tone === "now") openNow += (gp.items || []).length;
+    });
+    var fairCnt = ((d.fairs && d.fairs.items) || []).length;
+    document.getElementById("lede").innerHTML =
+      '<span class="l1">급한 알림 ' + al + "건 · AI 직원 " + arrived + "/" + total + " 도착</span>" +
+      '<span class="l2">소싱 ' + ((d.sourcing && d.sourcing.items || []).length) + "종 중 매칭 후보 " + hits + "건" +
+        " · 창업공고 " + openNow + "건 접수중 · 서울 박람회 " + fairCnt + "건</span>";
+
+    /* 요약 뱃지 */
+    document.getElementById("summary").innerHTML = (d.summary || []).map(function (s) {
+      return '<span class="pill ' + esc(s.tone || "") + '">' + esc(s.label) +
+        " <b>" + esc(s.value) + "</b></span>";
+    }).join("");
+
+    /* 날씨 */
+    var w = d.weather || {};
+    document.getElementById("wxPlace").textContent = w.place || "";
+    document.getElementById("weather").innerHTML =
+      '<div class="wx-top">' +
+        '<div class="wx-icon" aria-hidden="true">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' +
+            '<path d="M7 14.8a3.9 3.9 0 0 1 .55-7.76 5.1 5.1 0 0 1 9.72 1.34A3.5 3.5 0 0 1 17.3 15.4H7z"/>' +
+            '<path d="M8.6 18.4l-.6 1.4M12.2 18.4l-.6 1.4M15.8 18.4l-.6 1.4"/>' +
+          "</svg>" +
+        "</div>" +
+        '<div class="wx-temp num"><span class="n">' + esc(w.temp) + '</span><span class="deg">°C</span></div>' +
+        '<div class="wx-cond"><strong>' + esc(w.cond) + "</strong><span>체감 " + esc(w.feels) + "°C</span></div>" +
+      "</div>" +
+      '<div class="wx-stats">' +
+        "<div><span>최고</span><b>" + esc(w.high) + "°</b></div>" +
+        "<div><span>최저</span><b>" + esc(w.low) + "°</b></div>" +
+        "<div><span>강수</span><b>" + esc(w.rain) + "</b></div>" +
+      "</div>" +
+      '<div class="wx-air">' +
+        (w.air || []).map(function (a) {
+          return '<span class="air ' + esc(a.tone || "") + '"><i>' + esc(a.label) + "</i> " +
+            esc(a.grade) + " <b>" + esc(a.value) + "</b></span>";
+        }).join("") +
+      "</div>";
+
+    /* 알림 */
+    document.getElementById("alerts").innerHTML = (d.alerts || []).map(function (a) {
+      return '<article class="card notice ' + (a.tag_tone === "warn" ? "warn" : "") + '">' +
+        '<div class="notice-top"><span class="tag ' + (a.tag_tone === "warn" ? "warn" : "") + '">' +
+          esc(a.tag) + '</span><span class="asrc">' + esc(a.source) + "</span></div>" +
+        "<h3>" + esc(a.title) + "</h3>" +
+        '<p class="meta">' + (a.meta || []).map(esc).join(" · ") + "</p>" +
+      "</article>";
+    }).join("");
+
+    /* AI 직원 */
+    document.getElementById("agentMeta").textContent = arrived + " 도착 · 2곳 별도 확인";
+    document.getElementById("agents").innerHTML = (d.agents || []).map(function (a) {
+      var items = (a.items || []).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
+      var pq = "";
+      if (a.priority && a.priority.length) {
+        pq = '<div class="priority"><span class="lbl">우선순위</span>' +
+          a.priority.map(function (p, i) {
+            return '<span class="pq' + (i === 0 ? " first" : "") + '">' + esc(p) + "</span>" +
+              (i < a.priority.length - 1 ? '<span class="arrow" aria-hidden="true">→</span>' : "");
+          }).join("") + "</div>";
+      }
+      return '<article class="card agent">' +
+        '<div class="ag-head"><h3>' + esc(a.name) + '</h3><span class="badge ok">' + esc(a.status) + "</span></div>" +
+        '<div class="ag-meta"><span class="time">' + esc(a.time) + '</span><span class="chip">' + esc(a.source) + "</span></div>" +
+        '<ul class="ag-list">' + items + "</ul>" + pq +
+      "</article>";
+    }).join("");
+
+    document.getElementById("agentNotes").innerHTML = (d.agent_notes || []).map(function (n) {
+      return "<p>" + esc(n) + "</p>";
+    }).join("");
+
+    /* 소싱 */
+    var sc = d.sourcing || {};
+    document.getElementById("srcMeta").textContent = sc.meta || "";
+    var stripFor = function (mt) {
+      return '<div class="card match-strip">' +
+        '<span class="ms-label">매칭 후보</span>' +
+        '<span class="ms-name">' + esc(mt.name) + "</span>" +
+        '<span class="ms-cost"><span class="ms-code">' + esc(mt.supplier) + "</span>" +
+          esc(mt.cost) + " " + esc(mt.shipping) + "</span>" +
+        '<span class="ms-note">' + esc(mt.note) + "</span>" +
+      "</div>";
+    };
+    document.getElementById("sourcing").innerHTML = (sc.items || []).map(function (it) {
+      var card = '<article class="card src' + (it.match ? " hit" : "") + '">' +
+        '<span class="src-rank">' + esc(it.rank) + "</span>" +
+        '<h3 class="src-name">' + esc(it.name) + "</h3>" +
+        '<div class="src-line"><span class="src-price num">' + esc(it.price) + "</span>" +
+          '<span class="src-star">★ ' + esc(it.rating) + "</span></div>" +
+        (it.complaint
+          ? '<p class="src-complaint"><b>불만</b> ' + esc(it.complaint) + "</p>"
+          : "") +
+        '<p class="src-match">' + (it.match ? "매칭 후보 있음" : "도매 매칭 미확인") + "</p>" +
+      "</article>";
+      return card + (it.match ? stripFor(it.match) : "");
+    }).join("");
+
+    /* 할 일 · 일정 */
+    var tk = d.tasks || {};
+    document.getElementById("todo").innerHTML = (tk.priorities || []).map(function (p) {
+      var cls = p.rank === "1순위" ? "r1" : (p.rank === "2순위" ? "r2" : "r3");
+      return '<div class="todo-row"><div class="todo-head">' +
+        '<span class="rk ' + cls + '">' + esc(p.rank) + "</span>" +
+        '<span class="todo-code">' + esc(p.code) + "</span>" +
+        '<span class="status ' + esc(p.tone) + '">' + esc(p.status) + "</span></div>" +
+        '<p class="todo-title">' + esc(p.title) + "</p></div>";
+    }).join("");
+
+    document.getElementById("sched").innerHTML =
+      '<div class="sched-row">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6.5 9.4 17.2 4 11.8"/></svg>' +
+        "<p>" + esc(tk.calendar) + "</p>" +
+      "</div>" +
+      '<div class="sched-sep"></div>' +
+      '<p class="sched-label">대기 중</p>' +
+      '<ul class="wait-list">' + (tk.waiting || []).map(function (x) {
+        return '<li><span class="wl">' + esc(x.label) + '</span><span class="wm">' + esc(x.meta) + "</span></li>";
+      }).join("") + "</ul>";
+
+    /* 05 창업 지원 공고 · 06 서울 박람회 (공통 카드) */
+    var gcard = function (g) {
+      return '<article class="card grant' + (g.tag_tone === "alert" ? " hot" : "") + '">' +
+        '<div class="g-top"><span class="g-tag ' + esc(g.tag_tone || "") + '">' + esc(g.tag) + "</span>" +
+          '<span class="g-org">' + esc(g.org) + "</span></div>" +
+        "<h3>" + esc(g.title) + "</h3>" +
+        '<ul class="g-meta">' + (g.lines || []).map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + "</ul>" +
+        '<div class="g-foot"><span class="fu">' + esc(g.foot) + "</span>" +
+          '<a class="g-link" href="' + esc(g.url) + '" target="_blank" rel="noopener">' + esc(g.link_text || "바로가기") + "</a></div>" +
+      "</article>";
+    };
+
+    var gr = d.grants || {};
+    document.getElementById("grantMeta").textContent = gr.meta || "";
+    document.getElementById("grants").innerHTML = (gr.groups || []).map(function (gp) {
+      return '<div class="g-group"><span class="gl">' + esc(gp.label) + '</span><span class="gd" aria-hidden="true"></span></div>' +
+        '<div class="g-grid g-grid-' + esc(gp.tone || "") + '">' + (gp.items || []).map(gcard).join("") + "</div>";
+    }).join("");
+    document.getElementById("portals").innerHTML =
+      '<h4 class="p-title">대표님 맞춤 공고·모집 확인처</h4>' +
+      '<div class="p-list">' + (gr.portals || []).map(function (p) {
+        return '<a class="p-chip" href="' + esc(p.url) + '" target="_blank" rel="noopener"><b>' + esc(p.name) + "</b><small>" + esc(p.note) + "</small></a>";
+      }).join("") + "</div>";
+
+    var fr = d.fairs || {};
+    document.getElementById("fairMeta").textContent = fr.meta || "";
+    document.getElementById("fairs").innerHTML =
+      '<div class="g-grid">' + (fr.items || []).map(gcard).join("") + "</div>" +
+      (fr.note ? '<p class="f-note">' + esc(fr.note) + "</p>" : "");
+  }
+
+  /* 1) 화면 즉시 표시용 시드(빌드 시 data.json에서 주입) 2) 서버에서 data.json을 읽어 최신값 반영 */
+  var seedText = document.getElementById("seed").textContent.trim();
+  var seed = null;
+  try { seed = seedText && seedText.indexOf("__SEED") !== 0 ? JSON.parse(seedText) : null; } catch (e) { seed = null; }
+  if (seed) render(seed);
+
+  fetch("data.json", { cache: "no-store" })
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (d) { render(d); })
+    .catch(function () { /* 로컬 파일 직접 열기 등: 시드 유지 */ });
+})();
+</script>
+</body>
+</html>
