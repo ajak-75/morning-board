@@ -262,7 +262,7 @@
               "예비창업자 지원 가능 · 입주 후 3개월 내 천안 본사 이전 필수"
             ],
             "foot": "천안 서북구 직산로 136",
-            "link_text": "공고 원문",
+            "link_text": "공고 안내",
             "url": "https://www.bizinfo.go.kr/biz/bizb/selectBIZB200Detail.do?mvnEntrprsRcritPblancId=MVNP_000000000000829"
           },
           {
@@ -276,7 +276,7 @@
               "천안아산역 본원 방문 또는 온라인"
             ],
             "foot": "041-536-7816",
-            "link_text": "신청 페이지",
+            "link_text": "공고 안내",
             "url": "https://www.ccceicontest.or.kr/contest/view.php?idx=161"
           },
           {
@@ -289,7 +289,7 @@
               "사업장 방문 1:1 · 상가임대차 분쟁·계약서 검토"
             ],
             "foot": "cabeceo@kfme.or.kr",
-            "link_text": "공고 원문",
+            "link_text": "공고 안내",
             "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127845"
           }
         ]
@@ -309,7 +309,7 @@
               "여기서 내 사업을 고른 뒤 개별 모집공고로 신청"
             ],
             "foot": "k-startup.go.kr 사업공고",
-            "link_text": "공고 확인",
+            "link_text": "공고 안내",
             "url": "https://www.k-startup.go.kr"
           },
           {
@@ -323,7 +323,7 @@
               "정부안 4,411억 원 · 3·4차 각 1만 명 (12월 국회 확정 전)"
             ],
             "foot": "modoo.or.kr",
-            "link_text": "플랫폼",
+            "link_text": "공고 안내",
             "url": "https://www.modoo.or.kr"
           },
           {
@@ -337,7 +337,7 @@
               "2027년도 같은 시기 예상 (공고 미발표)"
             ],
             "foot": "sbiz24.kr 온라인 접수",
-            "link_text": "소상공인24",
+            "link_text": "공고 안내",
             "url": "https://www.sbiz24.kr"
           },
           {
@@ -351,7 +351,7 @@
               "코미·K-굿즈와 가장 맞는 트랙 · 2027년 3월경 예상"
             ],
             "foot": "cckl.kr 공고",
-            "link_text": "공고 보기",
+            "link_text": "공고 안내",
             "url": "https://www.cckl.kr"
           },
           {
@@ -366,7 +366,7 @@
               "포상 전국 1.1억 원 · 충남 300만 원"
             ],
             "foot": "041-569-0572",
-            "link_text": "WBIZ",
+            "link_text": "공고 안내",
             "url": "https://wbiz.or.kr/biz/foundation.do"
           },
           {
@@ -380,7 +380,7 @@
               "중장년·여성 트랙과 나이 제한 없는 사업으로 좁히는 게 빠릅니다"
             ],
             "foot": "041-589-7144",
-            "link_text": "충남센터 공고",
+            "link_text": "공고 안내",
             "url": "https://www.ccceicontest.or.kr/contest/list.php"
           }
         ]
@@ -453,7 +453,7 @@
           "55개국 463개 기업·기관 · 모두의 창업 로컬트랙 결승"
         ],
         "foot": "comeup.org",
-        "link_text": "사전등록",
+        "link_text": "행사 안내",
         "url": "https://www.comeup.org/preregistration"
       },
       {
@@ -467,7 +467,7 @@
           "채널·커머스·광고 세션 + 현장 입점 상담"
         ],
         "foot": "bizseminar.kakao.com",
-        "link_text": "참가 신청",
+        "link_text": "행사 안내",
         "url": "https://bizseminar.kakao.com/promotion/event/bizfair2026"
       },
       {
@@ -481,7 +481,7 @@
           "굿즈 판매·부스 운영을 눈으로 보는 자리(부스는 심사)"
         ],
         "foot": "k-handmade.com",
-        "link_text": "관람 안내",
+        "link_text": "행사 안내",
         "url": "https://k-handmade.com"
       },
       {
@@ -509,7 +509,7 @@
           "참가(부스) 접수 2026.11.02 오픈 · 작품 심사 후 확정"
         ],
         "foot": "k-illustrationfair.com",
-        "link_text": "참가·관람",
+        "link_text": "행사 안내",
         "url": "https://k-illustrationfair.com/seoul"
       },
       {
@@ -523,7 +523,7 @@
           "제41회 서울국제화장품·미용산업박람회 동시 개최"
         ],
         "foot": "cosmobeautyseoul.com",
-        "link_text": "사전등록",
+        "link_text": "행사 안내",
         "url": "https://www.cosmobeautyseoul.com"
       }
     ],
