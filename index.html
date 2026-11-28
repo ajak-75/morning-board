@@ -638,7 +638,7 @@
         '<span class="ms-cost"><span class="ms-code">' + esc(mt.supplier) + "</span>" +
           esc(mt.cost) + " " + esc(mt.shipping) + "</span>" +
         (mt.url
-          ? '<a class="g-link" href="' + esc(mt.url) + '" target="_blank" rel="noopener noreferrer">' +
+          ? '<a class="g-link" href="' + esc(mt.url) + '" rel="noopener noreferrer">' +
             esc(mt.link_text || "위탁 소싱처 ↗") + "</a>"
           : "") +
         '<span class="ms-note">' + esc(mt.note) + "</span>" +
@@ -651,7 +651,7 @@
         '<div class="src-line"><span class="src-price num">' + esc(it.price) + "</span>" +
           '<span class="src-star">★ ' + esc(it.rating) + "</span>" +
           (it.url
-            ? '<a class="g-link" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' +
+            ? '<a class="g-link" href="' + esc(it.url) + '" rel="noopener noreferrer">' +
               esc(it.link_text || "쿠팡 참고 ↗") + "</a>"
             : "") +
           "</div>" +
@@ -693,7 +693,7 @@
         "<h3>" + esc(g.title) + "</h3>" +
         '<ul class="g-meta">' + (g.lines || []).map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + "</ul>" +
         '<div class="g-foot"><span class="fu">' + esc(g.foot) + "</span>" +
-          '<a class="g-link" href="' + esc(g.url) + '" target="_blank" rel="noopener">' + esc(g.link_text || "자세히 보기") + " ↗</a></div>" +
+          '<a class="g-link" href="' + esc(g.url) + '" rel="noopener">' + esc(g.link_text || "자세히 보기") + " ↗</a></div>" +
       "</article>";
     };
 
@@ -706,7 +706,7 @@
     document.getElementById("portals").innerHTML =
       '<h4 class="p-title">대표님 맞춤 공고·모집 확인처</h4>' +
       '<div class="p-list">' + (gr.portals || []).map(function (p) {
-        return '<a class="p-chip" href="' + esc(p.url) + '" target="_blank" rel="noopener"><b>' + esc(p.name) + "</b><small>" + esc(p.note) + "</small></a>";
+        return '<a class="p-chip" href="' + esc(p.url) + '" rel="noopener"><b>' + esc(p.name) + "</b><small>" + esc(p.note) + "</small></a>";
       }).join("") + "</div>";
 
     var fr = d.fairs || {};
