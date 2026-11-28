@@ -123,8 +123,9 @@
   }
   .sec-head h2{
     font-family:var(--serif);font-size:17px;line-height:1.3;font-weight:600;
-    letter-spacing:-.02em;color:var(--ink);min-width:0;
+    letter-spacing:-.02em;color:var(--ink);min-width:0;word-break:keep-all;
   }
+  .sec-head h2 .nb{white-space:nowrap}
   .sec-meta{
     margin-left:auto;font-size:10.5px;color:var(--faint);letter-spacing:-.01em;
     white-space:nowrap;padding-left:8px;overflow:hidden;text-overflow:ellipsis;max-width:52%;
@@ -462,7 +463,7 @@
           </svg>
         </span>
         <span class="sec-no">03</span>
-        <h2 id="h-src">오늘 쿠팡 소싱 6종</h2>
+        <h2 id="h-src">오늘 쿠팡 <span class="nb">인기·소싱</span> <span class="nb">후보 6종</span></h2>
         <span class="sec-meta" id="srcMeta"></span>
       </div>
       <div class="src-grid" id="sourcing"></div>
@@ -638,7 +639,7 @@
           esc(mt.cost) + " " + esc(mt.shipping) + "</span>" +
         (mt.url
           ? '<a class="g-link" href="' + esc(mt.url) + '" target="_blank" rel="noopener noreferrer">' +
-            esc(mt.link_text || "도매꾹 보기 ↗") + "</a>"
+            esc(mt.link_text || "위탁 소싱처 ↗") + "</a>"
           : "") +
         '<span class="ms-note">' + esc(mt.note) + "</span>" +
       "</div>";
@@ -651,7 +652,7 @@
           '<span class="src-star">★ ' + esc(it.rating) + "</span>" +
           (it.url
             ? '<a class="g-link" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' +
-              esc(it.link_text || "쿠팡 보기 ↗") + "</a>"
+              esc(it.link_text || "쿠팡 참고 ↗") + "</a>"
             : "") +
           "</div>" +
         (it.complaint
