@@ -1,4 +1,4 @@
-# AjakHQ · 찐 대표님 아침 상황판 (로컬 시안)
+# AjakHQ · 찐 대표님 아침 상황판
 
 매일 아침 08:00에 폰으로 한눈에 보는 1페이지 상황판. 정적 사본이
 [`ajak-75/morning-board`](https://github.com/ajak-75/morning-board) `main` 브랜치에 올라가 있습니다.
