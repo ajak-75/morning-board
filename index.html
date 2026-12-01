@@ -741,6 +741,12 @@
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(function (d) { render(d); })
     .catch(function () { /* 로컬 파일 직접 열기 등: 시드 유지 */ });
+
+  /* 배포본에서는 '로컬 시안' 꼬리표를 감춘다 (file:// 미리보기에서만 보이게) */
+  if (location.protocol !== "file:") {
+    var draftTag = document.querySelector(".foot .draft");
+    if (draftTag) draftTag.parentNode.removeChild(draftTag);
+  }
 })();
 </script>
 </body>
