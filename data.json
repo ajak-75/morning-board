@@ -4,8 +4,8 @@
     "owner": "찐 대표님",
     "date": "2026-12-03",
     "date_label": "2026.12.03 (목)",
-    "cutoff": "08:00 기준",
-    "updated_at": "2026-12-03T08:05:00+09:00",
+    "cutoff": "12:55 갱신",
+    "updated_at": "2026-12-03T12:55:00+09:00",
     "next_update": "2026.12.04 (금) 08:00"
   },
   "summary": [
@@ -16,8 +16,8 @@
     },
     {
       "label": "AI 직원",
-      "value": "장애 미확인",
-      "tone": "warn"
+      "value": "4/4 수신완료",
+      "tone": "ok"
     },
     {
       "label": "소싱 후보",
@@ -91,55 +91,62 @@
       ]
     },
     {
-      "tag": "연결장애",
-      "tag_tone": "warn",
-      "source": "Google · Notion · GitHub",
-      "title": "08:00 스캔 시점 외부 서비스 일시 연결 장애(502)",
+      "tag": "정부지원·규제",
+      "tag_tone": "ok",
+      "source": "Perplexity 06:45",
+      "title": "소상공인 해외 온라인 플랫폼 판로지원 2차(12/8 마감) · AI 가짜 전문가 광고 금지",
       "meta": [
-        "Gmail [AI직원] 메일·Google 캘린더·Notion 브리핑 보드는 복구 즉시 2차 스캔 후 반영 예정",
-        "오늘 07:30 쿠팡 소싱 6종은 정상 수집되어 아래 03번에 먼저 반영했습니다"
+        "소상공인24(sbiz24.kr) 해외 플랫폼 입점지원 국비 최대 450만 원(80% 지원, 12/8 마감)",
+        "식약처 AI 가상 전문가(의사·약사 등) 추천 광고 금지 시행(화장품 11/27~) — K-뷰티 숏폼 주의"
       ]
     }
   ],
   "agents": [
     {
       "name": "Perplexity",
-      "status": "미확인",
-      "time": "08:05",
-      "source": "Gmail 장애",
+      "status": "완료",
+      "time": "06:53",
+      "source": "Gmail",
       "items": [
-        "런타임↔Google 연결 장애(502)로 오늘 도착분 미확인 — 복구 후 재조회"
+        "소상공인 해외 온라인 플랫폼 판로지원 2차(12/8 마감): 입점 국비 최대 450만 원(자부담 20%)",
+        "식약처 AI 가짜 전문가 추천 광고 금지 시행(화장품 11/27, 의료기기 12/10) — 위반 시 광고정지 2개월",
+        "구글 Search Console AI Overviews/AI Mode 노출·CTR 측정 시작(12/1~) — 구조화·결론 먼저 쓰기"
       ]
     },
     {
       "name": "Grok",
-      "status": "미확인",
-      "time": "08:05",
-      "source": "Gmail·Notion 장애",
+      "status": "완료",
+      "time": "07:00",
+      "source": "Notion",
       "items": [
-        "런타임↔Google·Notion 연결 장애로 오늘 도착분 미확인 — 복구 후 재조회"
+        "K-굿즈 반응: 한국 vs 유럽 특전 포토카드 색감·크롭 비교 실물 반응(@notworkernot)",
+        "1인 사업 팁: AI 에이전트로 팔로업·세일즈·광고 주 20시간 절약, shadow period 도입(@notmissing_)",
+        "주방·생활용품 직접 불만·후회 후기는 최근 24~72시간 내 미확인"
       ]
     },
     {
       "name": "Cue",
-      "status": "미확인",
-      "time": "08:05",
-      "source": "Notion 장애",
+      "status": "완료",
+      "time": "07:40",
+      "source": "Notion",
       "items": [
-        "Notion log_store_unavailable 장애로 오늘 요약본 미확인"
+        "전일 오류·차단 없음, HQJOB-2~7 변동·승인 대기 없음",
+        "우선순위: HQJOB-2(국내 위탁 6개 검수) → HQJOB-4(공급처 실사) → HQJOB-3(후보 6개 배정)"
       ],
       "priority": [
         "HQJOB-2",
-        "HQJOB-4"
+        "HQJOB-4",
+        "HQJOB-3"
       ]
     },
     {
       "name": "Manus",
-      "status": "미확인",
-      "time": "06:30",
-      "source": "Gmail·Notion 장애",
+      "status": "완료(수동)",
+      "time": "08:29",
+      "source": "Notion · Gmail",
       "items": [
-        "06:30 자동 실행 도착 여부 역시 연결 장애로 미확인"
+        "국내 후보 6종 검토 결과 통과 0개(도매꾹 65753771 짤순이 마진 14.04% 미달 · 오너클랜 WFFQM7L 옷걸이 사업자 요구·리뷰 미확인)",
+        "글로벌 KOMI 신호: 2026년 3분기 화장품 수출 $2.79bn 역대 최고, 11월 $1.45bn(+52.8% YoY)"
       ]
     }
   ],
