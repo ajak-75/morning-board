@@ -21,7 +21,7 @@
     },
     {
       "label": "소싱 후보",
-      "value": "주방3·생활3(차단)",
+      "value": "주방3·생활3 확인(리뷰차단)",
       "tone": "neutral"
     },
     {
@@ -165,7 +165,7 @@
     "ChatGPT는 대표님 직접 확인 · 부이(Vooy)는 앱 안 저장분이라 제외"
   ],
   "sourcing": {
-    "meta": "12/05 07:33 · 주방3 확인 / 생활3 쿠팡 차단",
+    "meta": "12/05 08:07 · 주방3·생활3 직링크 확인 / 리뷰 위젯 차단",
     "items": [
       {
         "rank": 1,
@@ -217,29 +217,29 @@
       },
       {
         "rank": 4,
-        "name": "피에브 에어워셔 (생활 1위 · 미확인)",
-        "price": "미확인",
-        "rating": "-",
-        "complaint": "07:33 이후 쿠팡 접속 차단(사용권한 없음)으로 직링크·리뷰 미확보",
-        "url": "https://www.coupang.com",
+        "name": "피에브 에어워셔 고체 탈취제 250g",
+        "price": "17,480원",
+        "rating": "5.0 (15,959)",
+        "complaint": "무료배송 · 리뷰 목록 위젯 서버 오류/Akamai 차단으로 1~3점 원문 미확인",
+        "url": "https://www.coupang.com/vp/products/8673196792?itemId=25177735058&vendorItemId=95739808079",
         "match": null
       },
       {
         "rank": 5,
-        "name": "헤트라스 디퓨저 (생활 2위 · 미확인)",
-        "price": "미확인",
-        "rating": "-",
-        "complaint": "07:33 이후 쿠팡 접속 차단으로 직링크·리뷰 미확보",
-        "url": "https://www.coupang.com",
+        "name": "헤트라스 대용량 디퓨저 호텔우드 500ml×2",
+        "price": "14,900원",
+        "rating": "4.5 (103,809)",
+        "complaint": "무료배송 · 리뷰 목록 위젯 차단으로 1~3점 원문 미확인",
+        "url": "https://www.coupang.com/vp/products/6991217590?itemId=24809129025&vendorItemId=81740760139",
         "match": null
       },
       {
         "rank": 6,
-        "name": "WHIFF 위프 생활용품 (생활 3위 · 미확인)",
-        "price": "미확인",
-        "rating": "-",
-        "complaint": "07:33 이후 쿠팡 접속 차단으로 직링크·리뷰 미확보",
-        "url": "https://www.coupang.com",
+        "name": "WHIFF 위프 편백 탈취제 300g",
+        "price": "18,740원",
+        "rating": "4.5 (12,580)",
+        "complaint": "무료배송 · 리뷰 목록 위젯 차단으로 1~3점 원문 미확인",
+        "url": "https://www.coupang.com/vp/products/9394666815?itemId=28205836350&vendorItemId=91961752721",
         "match": null
       }
     ]
