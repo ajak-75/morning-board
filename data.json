@@ -2,11 +2,11 @@
   "meta": {
     "board": "AjakHQ",
     "owner": "찐 대표님",
-    "date": "2026-12-07",
-    "date_label": "2026.12.07 (월)",
-    "cutoff": "08:00 마감",
-    "updated_at": "2026-12-07T08:00:00+09:00",
-    "next_update": "2026.12.08 (화) 08:00"
+    "date": "2026-12-08",
+    "date_label": "2026.12.08 (화)",
+    "cutoff": "08:00 기준",
+    "updated_at": "2026-12-08T08:10:00+09:00",
+    "next_update": "2026.12.09 (수) 08:00"
   },
   "summary": [
     {
@@ -16,7 +16,7 @@
     },
     {
       "label": "AI 직원",
-      "value": "3/4 수신 (초안1)",
+      "value": "2/4 수신 (초안1)",
       "tone": "warn"
     },
     {
@@ -42,29 +42,29 @@
   ],
   "weather": {
     "place": "천안시 서북구",
-    "temp": "12",
-    "feels": "9",
-    "cond": "이슬비 · 오후부터 비",
-    "high": "14",
-    "low": "11",
-    "rain": "종일 비(최고 91%) · 내일 오전까지",
+    "temp": "8",
+    "feels": "8",
+    "cond": "비 · 오후 이슬비",
+    "high": "10",
+    "low": "8",
+    "rain": "종일 비(최고 89%) · 내일도 비",
     "air": [
       {
         "label": "미세먼지",
-        "grade": "좋음",
-        "value": "6",
-        "tone": "ok"
-      },
-      {
-        "label": "초미세먼지",
         "grade": "좋음",
         "value": "5",
         "tone": "ok"
       },
       {
+        "label": "초미세먼지",
+        "grade": "좋음",
+        "value": "9",
+        "tone": "ok"
+      },
+      {
         "label": "내일 예보",
-        "grade": "화요일 비",
-        "value": "8~11°",
+        "grade": "수요일 비",
+        "value": "5~8°",
         "tone": "warn"
       }
     ]
@@ -73,41 +73,40 @@
     {
       "tag": "오늘 18시",
       "tag_tone": "alert",
-      "source": "지식재산처 · 한국지식재산보호원",
-      "title": "오늘(12/7 월) 18:00 마감: K-브랜드 정부인증제도 추가 모집",
-      "meta": [
-        "정품인증기술 도입비 50%(연 최대 2억 원) 지원 — K-굿즈·PB 정품 보호 사업",
-        "개인사업자 지원 가능 여부(02-6196-2045) 오늘 오전 확인 후 내년 기약/지원 결정"
-      ]
-    },
-    {
-      "tag": "D-1 · D-3",
-      "tag_tone": "warn",
       "source": "소상공인24 · 판판대로",
-      "title": "내일(12/8) 판로지원 2차 / 12/10(목) 소상공인 홍보 4차·11월 원천세",
+      "title": "오늘(12/8 화) 18:00 마감: 해외 온라인 플랫폼 판로지원 2차 / 12/10(목) 홍보 4차·원천세",
       "meta": [
-        "해외 온라인 플랫폼 판로지원 2차(내일 18시)·소상공인 온라인 홍보 4차(12/10 18시) 마감",
-        "모두 사업자 등록 후 주력 타깃 — 11월분 원천세·4대보험 납부 기한도 12/10(목)"
+        "해외 판로지원 2차(입점 450만·활용 350만·물류 600만, 자부담 20%+부가세) 오늘 18시 마감 · 정상 영업 소상공인 대상",
+        "12/10(목) 소상공인 온라인 홍보 4차(18시) 마감 및 11월분 원천세·4대보험 납부 기한"
       ]
     },
     {
       "tag": "AI 점검",
       "tag_tone": "warn",
       "source": "Gmail · Notion",
-      "title": "Grok·Cue 도착 / Gemini 3일 연속 초안(DRAFT) 미발송",
+      "title": "Grok·Cue 도착 / Gemini 4일 연속 초안(DRAFT) · Manus·Perplexity 미수신",
       "meta": [
-        "Gemini가 12/5~7 사흘째 임시보관함(DRAFT)에 저장만 되고 자동 발송이 끊겼음",
-        "Manus(06:30)·Perplexity(06:45) 08:00 미수신 · 12/6 어제 지시하신 'AI 15종 축소 개편' 확정 시 정리 권장"
+        "Gemini가 12/5~8 나흘째 임시보관함(DRAFT)에만 저장되고 발송이 끊겼음",
+        "Manus(06:30)·Perplexity(06:45)·ChatGPT·Vooy 미수신 · 12/6 논의한 '피클+부이 중심 초단순 개편' 확정 시 정리 권장"
+      ]
+    },
+    {
+      "tag": "내일 개막",
+      "tag_tone": "warn",
+      "source": "코엑스 C홀",
+      "title": "내일(12/9~11) 컴업(COMEUP) 2026 개막 — 현장 등록 관람 가능",
+      "meta": [
+        "400개 이상 부스 · 모두의 창업 로컬트랙 결승전 · AI·글로벌 유통 트렌드 참관 추천"
       ]
     },
     {
       "tag": "어드바이스",
       "tag_tone": "ok",
-      "source": "유통 · 통신비 절약 서치",
-      "title": "홈쇼핑 4사 K-뷰티 글로벌 플랫폼 확장 / 12월 통신비 '데이터 안심옵션' 점검",
+      "source": "K-뷰티 수출 · 가계 통신비 서치",
+      "title": "2027 K-뷰티 중국 허브 신설·AI 수출정보 / 우체국 알뜰폰 연말 혜택·맞춤 요금제 알림",
       "meta": [
-        "롯데('이설')·현대('코아시스')·GS·CJ가 인디 K-뷰티·리빙 해외 팝업/B2B 입점 가속 → 2027 PB 후 활용 유망",
-        "2026.7월부터 통신3사 요금제에 400Kbps 안심옵션 기본 포함 → 5,500원 유료 부가서비스 중복·고가요금제 정리 추천"
+        "보건산업진흥원 내년 1~2월 중국 K-뷰티 플래그십·해외 판매장 공고 예정, 화장품연구원 AI 수출통합정보시스템(12/1 오픈)으로 국가별 인허가·라벨 사전 점검 가능",
+        "우체국 알뜰폰 연말까지 신규 개통 경품(골드바·상품권) + 통신 3사 '맞춤 요금제' 12월 순차 안내 → 가족 통신비 개편 시 비교 활용"
       ]
     }
   ],
@@ -118,9 +117,9 @@
       "time": "07:08·07:12",
       "source": "Notion · Gmail",
       "items": [
-        "K-뷰티 확장(@globalcosmetics): 미국 리테일 입점·글로벌 확장 가속 트렌드",
-        "AI UGC 자동화(@VadimStrizheus): Grok 봇+SideShift+Discord로 크리에이터 40+명 운영 사례",
-        "주방 불만(@epalmave): 가스레인지 큰 화구에 냄비 사용 시 플라스틱 손잡이 탐 민원 → 내열/주의 안내 중요"
+        "K-뷰티 일본 실사용(@cosotafromkorea): 지속력 좋으나 콧볼 유분 고임 → 톡톡 수정 팁이 포인트",
+        "AI 대량 초안+인간 검수(@docitie_): AI로 타깃별 초안 생성 후 사람이 PR·링크 검수해 배포",
+        "주방 불만(@dalpang_dono): 밥솥 2년 고장·동일 라인 반복 증상 → 내구성·AS 검증 중요"
       ]
     },
     {
@@ -129,8 +128,8 @@
       "time": "07:40·07:46",
       "source": "Notion",
       "items": [
-        "오늘 Grok(Notion) 확인 및 Manus·Perplexity·ChatGPT·Vooy 미수신 포착 (단, 07:12 Grok 메일은 '0건' 오인)",
-        "HQJOB-2~7 변동 없음 · 우선순위 HQJOB-2 → HQJOB-4 → HQJOB-3 유지"
+        "오늘 Grok(Notion) 도착 확인 및 Manus·Perplexity·ChatGPT·Vooy 미수신 포착",
+        "오늘 07:30 쿠팡 소싱 6종(보류: 짤순이 62105376·알토 67854793) 및 HQJOB-2~7 변동 없음 확인"
       ],
       "priority": [
         "HQJOB-2",
@@ -141,21 +140,20 @@
     {
       "name": "Gemini",
       "status": "초안(미발송)",
-      "time": "06:22",
+      "time": "06:16",
       "source": "Gmail DRAFT",
       "items": [
-        "12/5·12/6·12/7 사흘 연속 발송 대신 임시보관함(DRAFT)에 누적됨",
-        "내용: 12/10(목) 소상공인 홍보 4차·원천세 마감, 공정위 대가성 고지 지침(제목·첫 부분), GEO 질문형 즉답 구조"
+        "12/5·12/6·12/7·12/8 나흘 연속 발송 대신 임시보관함(DRAFT)에 누적됨",
+        "내용: 12/10(목) 소상공인 홍보 4차·원천세 마감, 공정위 '가상인물' 추천·보증 표시 의무(2026.6 시행), 네이버·구글 AI 검색 구조"
       ]
     },
     {
       "name": "Manus",
-      "status": "수동 도착",
-      "time": "08:30",
-      "source": "Gmail (수동)",
+      "status": "미수신",
+      "time": "-",
+      "source": "Gmail · Notion",
       "items": [
-        "국내 대체품 검증 6건 모두 미통과 · 추천 상품 0건 (다짜작꿍 59192249 소매 하한 미달, 도시락 64066634 차액률 15.73%·다른 SKU)",
-        "11월 한국 화장품 수출 14억 5천만 달러(+52.8% YoY, 역대 11월 최고) 확인"
+        "06:30 보고 미도착 (전일 12/7분은 08:30 수동 전송됨)"
       ]
     },
     {
@@ -164,105 +162,112 @@
       "time": "-",
       "source": "Gmail",
       "items": [
-        "06:45 보고 미도착 · 전일 논의한 '출석 체크성 보고 폐지·피클+부이 중심 초단순 개편' 확정 시 불필요한 슬롯 정리 권장"
+        "06:45 보고 미도착 · '피클+부이 중심 초단순 개편' 확정 시 불필요한 슬롯 정리 권장"
       ]
     }
   ],
   "agent_notes": [
-    "12/7 10:05 기준: Grok·Cue 정상 도착, Manus 08:30 수동 도착(추천 0건), Gemini 3일째 DRAFT 미발송, Perplexity 미수신",
-    "오늘 쿠팡 접속 정상 복구! 주방 3종·생활 3종 및 나쁨 리뷰·상품문의 직접 열람 완료(추천 위탁 0건)"
+    "12/8 08:00 기준: Grok·Cue 도착, Gemini 4일째 DRAFT 미발송, Manus·Perplexity·ChatGPT·Vooy 미수신",
+    "오늘 쿠팡 접속 정상(차단 없음)! 주방 3종·생활 3종 나쁨 리뷰 직접 열람 완료 · WHIFF 상표권 경고 확인(위탁 부적합)"
   ],
   "sourcing": {
-    "meta": "12/07 07:30 · 쿠팡 정상 접속 · 주방3·생활3·도매꾹 검증(추천 0건)",
+    "meta": "12/08 07:30 · 쿠팡 정상 접속 · 주방3·생활3·도매꾹 검증(추천 0건)",
     "items": [
       {
         "rank": 1,
-        "name": "[주방1] 피크르 304 스텐 보온도시락통 1100ml",
+        "name": "[주방1] 피크르 304 스텐 보온도시락통 1100ml 2단",
         "price": "17,800원",
-        "rating": "4.5 (9,370)",
-        "complaint": "보온력 거의 없음(3~6시간 만에 식음)·뚜껑 불량·연마제(나쁨 737건 열람)",
+        "rating": "4.5 (9,394)",
+        "complaint": "보온력 없음(수능 도시락 식음)·뚜껑 안 닫힘·연마제 얼룩(나쁨 740건 열람)",
         "url": "https://www.coupang.com/vp/products/8499289453?itemId=24602246685&vendorItemId=91654688534",
         "match": {
-          "name": "국내 위탁 26,060~44,400원 / 오너클랜 75,750원",
+          "name": "도매꾹 67642635 (49,200원) / 국내 위탁 26,060~44,400원",
           "supplier": "도매꾹·오너클랜",
           "cost": "26,060원~",
           "shipping": "별도",
-          "note": "쿠팡가(17,800원) 대비 전부 역마진 확정 · 패스",
-          "url": "https://domeggook.com"
+          "note": "쿠팡가(17,800원) 대비 전부 역마진 · 패스",
+          "url": "https://domeggook.com/67642635"
         }
       },
       {
         "rank": 2,
         "name": "[주방2] 플루딕 엠지엠씨디자인 짤순이 500ml",
         "price": "39,800원",
-        "rating": "4.5 (12,901)",
-        "complaint": "압축 안 됨·500ml 소용량·스프링 파손 AS 불가·건더기 빠짐",
-        "url": "https://www.coupang.com/vp/products/7337472482",
+        "rating": "4.5 (12,929)",
+        "complaint": "압축력 약해 손으로 짜야 함·3개월 만에 파손·부품 별도 구매 불가(나쁨 361건)",
+        "url": "https://www.coupang.com/vp/products/7337472482?itemId=18851277678&vendorItemId=85980575447",
         "match": {
           "name": "국산 물짜고 수동식 식품용 짤순이 2.5L(스텐채반)",
           "supplier": "도매꾹 62105376",
           "cost": "32,960원",
           "shipping": "+3,000원",
-          "note": "총 35,960원 · 실마진 약 1,400원(유일한 조건부 후보·보류)",
-          "url": "https://www.domeggook.com/62105376"
+          "note": "총 35,960원 · 실마진 약 1,400원(조건부 보류)",
+          "url": "https://domeggook.com/62105376"
         }
       },
       {
         "rank": 3,
-        "name": "[주방3] ONDO 양면 스텐304 원목 도마 (락앤락 1.5만 미만 제외)",
-        "price": "19,800원",
-        "rating": "4.5 (1,019)",
-        "complaint": "칼 부딪힘 소리·2cm 두께 무게감·원산지 안내 부족",
-        "url": "https://www.coupang.com/vp/products/8275658845",
+        "name": "[주방3] 테팔 티타늄 1X 액티쿡 프라이팬 28cm",
+        "price": "29,900원",
+        "rating": "4.5 (16,341)",
+        "complaint": "28cm 실제 26cm 규격 미달·코팅 얇아 눌어붙음·포장 불량(나쁨 473건)",
+        "url": "https://www.coupang.com/vp/products/6976505075?itemId=17029162999&vendorItemId=84204472485",
         "match": {
-          "name": "편백 유절 도마(중)",
-          "supplier": "도매꾹 64688892",
-          "cost": "15,800원",
-          "shipping": "확인 필요",
-          "note": "실마진 약 2,800원(12/5 검증) · 마진 얇아 보류",
-          "url": "https://www.domeggook.com/64688892"
-        }
-      },
-      {
-        "rank": 4,
-        "name": "[생활1] 디에스가추몰 충전식 무선 핸디 청소기 YQ-669",
-        "price": "16,690원",
-        "rating": "5.0 (1,274)",
-        "complaint": "완충 후 1분 정지·흡입 약함·충전기 미포함(문의 12/6~7 열람)",
-        "url": "https://www.coupang.com/vp/products/9427713974",
-        "match": {
-          "name": "전자제품 KC인증·AS 승계 부담",
-          "supplier": "개인위탁 부적합",
-          "cost": "-",
-          "shipping": "-",
-          "note": "초보 개인 위탁 리스크 커 패스",
-          "url": ""
-        }
-      },
-      {
-        "rank": 5,
-        "name": "[생활2] 송월타월 호텔수건 크러쉬 150g 30수 5개",
-        "price": "16,590원",
-        "rating": "4.5 (22,706)",
-        "complaint": "보풀·먼지·올 풀림·얇고 깔깔·검정 물빠짐",
-        "url": "https://www.coupang.com/vp/products/20163942",
-        "match": {
-          "name": "도매꾹 40수 코마사 장당 3,700~4,900원+배송 3,000원",
+          "name": "국산 경질 후라이팬 28cm(최소 3개) / 리빙아트 올스텐(사업자 전용)",
           "supplier": "도매꾹 조회",
-          "cost": "21,500원~",
+          "cost": "27,600원",
           "shipping": "+3,000원",
-          "note": "쿠팡가(장당 3,318원) 대비 역마진 확정 · 패스",
+          "note": "1개 위탁 불가·사업자 전용으로 개인판매자 부적합 · 패스",
           "url": "https://domeggook.com"
         }
       },
       {
+        "rank": 4,
+        "name": "[생활1] 피에브 에어워셔 고체 탈취제 피톤치드 250g",
+        "price": "18,100원",
+        "rating": "5.0 (16,097)",
+        "complaint": "향 지속력 짧음(이틀이면 소멸)·탈취 효과 미미(나쁨 295건)",
+        "url": "https://www.coupang.com/vp/products/8673196792?itemId=25177735058&vendorItemId=93556300214",
+        "match": {
+          "name": "알토 탈취제 고체 디퓨저 230g (국산·1개 위탁·상세이미지 허용)",
+          "supplier": "도매꾹 67854793",
+          "cost": "14,000원",
+          "shipping": "+3,000원",
+          "note": "총 17,000원 · 쿠팡가 대비 차액 1,100원(실마진 약 0원) · 보류",
+          "url": "https://domeggook.com/67854793"
+        }
+      },
+      {
+        "rank": 5,
+        "name": "[생활2] WHIFF 위프 탈취제 편백오일 300ml",
+        "price": "18,740원",
+        "rating": "4.5 (12,802)",
+        "complaint": "가품 의심·슬러시 누수 · ★12/7 상품문의에 상표권자 계정제재 경고",
+        "url": "https://www.coupang.com/vp/products/9394666815?itemId=28205836350&vendorItemId=91961752721",
+        "match": {
+          "name": "상표·카탈로그 무단 매칭 판매 제재 경고(위프코리아)",
+          "supplier": "지식재산권 주의",
+          "cost": "-",
+          "shipping": "-",
+          "note": "IP 보호센터 신고 리스크 · 절대 패스",
+          "url": ""
+        }
+      },
+      {
         "rank": 6,
-        "name": "[생활3] FANOBO 무조립 접이식 욕조 70cm",
-        "price": "15,890원",
-        "rating": "4.5 (3,720)",
-        "complaint": "기둥 약해 쓰러짐·틈 곰팡이·배수마개 불일치·터짐",
-        "url": "https://www.coupang.com/vp/products/8436745842",
-        "match": null
+        "name": "[생활3] 디에스가추몰 무선 핸디 청소기 YQ-669",
+        "price": "16,690원",
+        "rating": "5.0 (1,292)",
+        "complaint": "2일 만에 파손(부품 별도 판매 없음)·흡입력 약함·20초 만에 꺼짐(나쁨 37건)",
+        "url": "https://www.coupang.com/vp/products/9427713974?itemId=28026946675&vendorItemId=96175627481",
+        "match": {
+          "name": "전기용품 KC인증·AS 승계 부담",
+          "supplier": "개인위탁 부적합",
+          "cost": "-",
+          "shipping": "-",
+          "note": "부품 공급 없음·개인 위탁 리스크 커 패스",
+          "url": ""
+        }
       }
     ]
   },
@@ -290,15 +295,15 @@
         "tone": "assigned"
       }
     ],
-    "calendar": "오늘 07:30 쿠팡 소싱후보 등록 완료(주방3·생활3 정상 조회) · 12/7~14 추가 일정 없음",
+    "calendar": "오늘 07:30 쿠팡 소싱후보 등록 완료(주방3·생활3 정상 조회) · 12/8~15 추가 일정 없음(Android 기기 캘린더 미연결)",
     "waiting": [
       {
-        "label": "K-브랜드 정부인증",
+        "label": "해외 판로지원 2차",
         "meta": "오늘 18:00 마감"
       },
       {
-        "label": "해외 판로지원 2차",
-        "meta": "내일 18:00 마감"
+        "label": "소상공인 홍보 4차·원천세",
+        "meta": "12/10(목) 마감"
       },
       {
         "label": "둘째 국가장학금 1차",
@@ -322,7 +327,7 @@
         "tone": "now",
         "items": [
           {
-            "tag": "D-8",
+            "tag": "D-7",
             "tag_tone": "warn",
             "org": "(사)한국중소기업발전협회",
             "title": "2026년 특허출원·등록 비용 바우처 18차",
@@ -336,7 +341,7 @@
             "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?pbancClssCd=PBC010&schM=view&pbancSn=179894"
           },
           {
-            "tag": "D-25",
+            "tag": "D-23",
             "tag_tone": "warn",
             "org": "남서울대학교 창업보육센터",
             "title": "창업보육센터 입주기업 모집 (천안 성환)",
@@ -350,7 +355,7 @@
             "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?pbancClssCd=PBC010&schM=view&pbancSn=177357"
           },
           {
-            "tag": "D-24",
+            "tag": "D-23",
             "tag_tone": "warn",
             "org": "중소벤처기업부 · 창업진흥원",
             "title": "스타트업 원스톱 지원센터 (법무·세무·특허 상담)",
@@ -364,7 +369,7 @@
             "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?pbancClssCd=PBC010&schM=view&pbancSn=177328"
           },
           {
-            "tag": "D-55",
+            "tag": "D-54",
             "tag_tone": "plan",
             "org": "충청남도 · 한국능률협회",
             "title": "2026년 충청남도 로컬 창업 특화 교육",
@@ -488,7 +493,7 @@
         "tone": "plan",
         "items": [
           {
-            "tag": "D-1 (내일)",
+            "tag": "오늘 18시",
             "tag_tone": "alert",
             "org": "소상공인시장진흥공단",
             "title": "2026년 2차 해외 온라인 플랫폼 판로지원 (소상공인)",
@@ -502,7 +507,7 @@
             "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128092"
           },
           {
-            "tag": "D-3",
+            "tag": "D-2",
             "tag_tone": "alert",
             "org": "중소벤처기업부 · 한국중소벤처기업유통원",
             "title": "2026년 4차 소상공인 온라인 홍보 지원사업",
@@ -599,7 +604,7 @@
     "meta": "12/06 07:50 확인",
     "items": [
       {
-        "tag": "12/9~11 현장",
+        "tag": "내일(12/9~11)",
         "tag_tone": "warn",
         "org": "중소벤처기업부 · 창업진흥원",
         "title": "컴업(COMEUP) 2026",
@@ -627,7 +632,7 @@
         "url": "https://event-us.kr/cafe24/event/136924"
       },
       {
-        "tag": "D-8",
+        "tag": "D-9",
         "tag_tone": "warn",
         "org": "(주)한국국제전시",
         "title": "2026 K-핸드메이드페어",
@@ -641,7 +646,7 @@
         "url": "https://k-handmade.com/seoul/page/31"
       },
       {
-        "tag": "D-17",
+        "tag": "D-16",
         "tag_tone": "warn",
         "org": "(주)오씨메이커스",
         "title": "서울일러스트레이션페어 V.22",
@@ -655,7 +660,7 @@
         "url": "https://www.coex.co.kr/exhibitions/%ec%84%9c%ec%9a%b8%ec%9d%bc%eb%9f%ac%ec%8a%a4%ed%8a%b8%eb%a0%88%ec%9d%b4%ec%85%98%ed%8e%98%ec%96%b4v-22/"
       },
       {
-        "tag": "D-38",
+        "tag": "D-37",
         "tag_tone": "plan",
         "org": "(주)엠씨커뮤니케이션즈",
         "title": "2027 맘스홀릭베이비 페어",
@@ -669,7 +674,7 @@
         "url": "https://www.coex.co.kr/exhibitions/2027-%eb%a7%98%ec%8a%a4%ed%99%80%eb%a6%ad%eb%b2%a0%ec%9d%b4%eb%b9%84-%ed%8e%98%ec%96%b4/"
       },
       {
-        "tag": "D-52",
+        "tag": "D-51",
         "tag_tone": "plan",
         "org": "(주)한국국제전시",
         "title": "K-일러스트레이션페어 서울 2027",
@@ -683,7 +688,7 @@
         "url": "https://www.k-illustrationfair.com/page/51"
       },
       {
-        "tag": "D-78",
+        "tag": "D-77",
         "tag_tone": "plan",
         "org": "(주)디자인하우스 · 코엑스",
         "title": "제32회 서울리빙디자인페어",
@@ -697,7 +702,7 @@
         "url": "https://www.coex.co.kr/exhibitions/%ec%a0%9c32%ed%9a%8c-%ec%84%9c%ec%9a%b8%eb%a6%ac%eb%b9%99%eb%94%94%ec%9e%90%ec%9d%b8%ed%8e%98%ec%96%b4/"
       },
       {
-        "tag": "D-163",
+        "tag": "D-162",
         "tag_tone": "plan",
         "org": "코스모뷰티서울 사무국",
         "title": "2027 코스모뷰티서울 · 헬스&뷰티위크",
