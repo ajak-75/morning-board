@@ -4,8 +4,8 @@
     "owner": "찐 대표님",
     "date": "2026-12-08",
     "date_label": "2026.12.08 (화)",
-    "cutoff": "08:00 기준",
-    "updated_at": "2026-12-08T08:10:00+09:00",
+    "cutoff": "10:02 갱신",
+    "updated_at": "2026-12-08T10:03:00+09:00",
     "next_update": "2026.12.09 (수) 08:00"
   },
   "summary": [
@@ -16,7 +16,7 @@
     },
     {
       "label": "AI 직원",
-      "value": "2/4 수신 (초안1)",
+      "value": "3/4 수신 (초안1)",
       "tone": "warn"
     },
     {
@@ -84,10 +84,10 @@
       "tag": "AI 점검",
       "tag_tone": "warn",
       "source": "Gmail · Notion",
-      "title": "Grok·Cue 도착 / Gemini 4일 연속 초안(DRAFT) · Manus·Perplexity 미수신",
+      "title": "Grok·Cue·Manus(수동) 도착 / Gemini 4일 연속 초안(DRAFT) · Perplexity 미수신",
       "meta": [
         "Gemini가 12/5~8 나흘째 임시보관함(DRAFT)에만 저장되고 발송이 끊겼음",
-        "Manus(06:30)·Perplexity(06:45)·ChatGPT·Vooy 미수신 · 12/6 논의한 '피클+부이 중심 초단순 개편' 확정 시 정리 권장"
+        "Manus는 08:24 수동 전송됨(추천 0건) · Perplexity·ChatGPT·Vooy 미수신"
       ]
     },
     {
@@ -149,11 +149,12 @@
     },
     {
       "name": "Manus",
-      "status": "미수신",
-      "time": "-",
-      "source": "Gmail · Notion",
+      "status": "완료(수동)",
+      "time": "08:24",
+      "source": "Gmail(수동)",
       "items": [
-        "06:30 보고 미도착 (전일 12/7분은 08:30 수동 전송됨)"
+        "국내 대체 2건(라라 자수타올 MOQ40 · 마마픽스 야채탈수기 BD-3640 MOQ2) 모두 자격 미달로 오늘 추천 0건",
+        "글로벌 KOMI: 11월 화장품 수출 $1.45B(+52.8%, 역대 11월 최고 · 산업통상자원부)"
       ]
     },
     {
@@ -167,7 +168,7 @@
     }
   ],
   "agent_notes": [
-    "12/8 08:00 기준: Grok·Cue 도착, Gemini 4일째 DRAFT 미발송, Manus·Perplexity·ChatGPT·Vooy 미수신",
+    "12/8 10:02 기준: Grok·Cue·Manus(08:24 수동) 도착, Gemini 4일째 DRAFT 미발송, Perplexity·ChatGPT·Vooy 미수신",
     "오늘 쿠팡 접속 정상(차단 없음)! 주방 3종·생활 3종 나쁨 리뷰 직접 열람 완료 · WHIFF 상표권 경고 확인(위탁 부적합)"
   ],
   "sourcing": {
