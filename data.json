@@ -16,7 +16,7 @@
     },
     {
       "label": "AI 직원",
-      "value": "2/5 수신 (초안1)",
+      "value": "3/5 수신 (초안1)",
       "tone": "warn"
     },
     {
@@ -93,10 +93,10 @@
       "tag": "AI 점검",
       "tag_tone": "warn",
       "source": "Gmail · Notion",
-      "title": "Grok·Cue 도착 / Gemini 5일 연속 초안(DRAFT) · Manus·Perplexity 미수신",
+      "title": "Grok·Cue·Manus(08:41 수동) 도착 / Gemini 5일 연속 초안(DRAFT) · Perplexity 미수신",
       "meta": [
         "Gemini가 12/5~9 닷새 연속 임시보관함(DRAFT)에만 저장되고 발송이 끊겼음",
-        "Manus(어제는 08:24 수동)·Perplexity·ChatGPT·Vooy 미수신 · AI 15종 축소 개편 확정 필요"
+        "Manus는 08:41 수동 도착(추천 0건) · Perplexity·ChatGPT·Vooy 미수신 · AI 15종 축소 개편 확정 필요"
       ]
     },
     {
@@ -149,11 +149,12 @@
     },
     {
       "name": "Manus",
-      "status": "미수신",
-      "time": "-",
-      "source": "Gmail · Notion",
+      "status": "수동완료",
+      "time": "08:41",
+      "source": "Gmail(수동)",
       "items": [
-        "06:30 보고 미도착(어제는 08:24 수동 전송) · 자동화 미실행 여부 점검 필요"
+        "국내 대안 2건(편백휴연 탈취제 세트·키친플라워 28cm 프라이팬) 모두 배송비·품질 근거 미확인으로 추천 0건",
+        "글로벌 KOMI 신호: 11월 화장품 수출 $1.45B(+52.8%, 역대 11월 최고)"
       ]
     },
     {
@@ -167,7 +168,7 @@
     }
   ],
   "agent_notes": [
-    "12/9 07:50 기준: Grok·Cue 도착, Gemini 5일째 DRAFT 미발송, Manus·Perplexity·ChatGPT·Vooy 미수신",
+    "12/9 08:41 기준: Grok·Cue·Manus(수동) 도착, Gemini 5일째 DRAFT 미발송, Perplexity·ChatGPT·Vooy 미수신",
     "오늘 쿠팡 접속 정상(차단 없음)! 생활 1순위에 '헤트라스 디퓨저' 신규 진입했으나 도매 역마진으로 추천 후보 0건"
   ],
   "sourcing": {
